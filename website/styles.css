@@ -175,6 +175,10 @@ a, summary, .frame-choice { -webkit-tap-highlight-color: transparent; }
 .footer-layout .brand { font-size: 1rem; }
 .footer-layout .brand img { width: 29px; height: 29px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.star-ask { padding-bottom: 18px; }
+.star-ask a { display: inline-flex; align-items: flex-start; gap: 8px; color: var(--amber); font-size: .93rem; }
+.star-ask a:hover { color: var(--blue-strong); text-decoration: underline; text-underline-offset: 3px; }
+.star-ask svg { width: 15px; height: 15px; flex: none; margin-top: .28em; fill: currentColor; }
 
 :lang(zh-Hans) .hero-title, :lang(ja) .hero-title { font-size: clamp(2.8rem, 4.55vw, 4.375rem); line-height: 1.17; letter-spacing: -.054em; }
 :lang(zh-Hans) .hero-description, :lang(ja) .hero-description { max-width: 31em; }
