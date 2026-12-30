@@ -2,10 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 app="$PWD/dist/Video Locator.app"
-test -f "$app/Contents/Resources/component-catalog.json"
-test ! -e "$app/Contents/Resources/Model"
-test ! -e "$app/Contents/Resources/PythonRuntime"
-test ! -e "$app/Contents/Resources/Python"
+sh tools/check-app.sh "$app"
 python="${PACKAGING_PYTHON:-$PWD/.build/dmg-tools/bin/python3}"
 if ! "$python" -c 'import dmgbuild, ds_store, mac_alias' 2>/dev/null; then
     printf '%s\n' '请按 README 安装 DMG 打包工具，或用 PACKAGING_PYTHON 指定已配置的 Python。' >&2
@@ -35,7 +32,6 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' HUP TERM
-codesign --verify --deep --strict "$app"
 CLANG_MODULE_CACHE_PATH="$PWD/.build/ModuleCache" \
     /usr/bin/swift Resources/Installer/background.swift "$stage/background.png" "$minimum" "$product"
 DITTONORSRC=1 "$python" -B -m dmgbuild -s Resources/Installer/layout.py -D app="$app" \
