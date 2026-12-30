@@ -83,26 +83,13 @@ jobs:
         run: |
           fixtures="$RUNNER_TEMP/videolocator-fixtures"
           sh .github/scripts/macos-fixtures.sh "$fixtures"
-          export VL_SCRUB_TEST_VIDEO="$fixtures/sample.mp4"
-          export VL_COVER_TEST_VIDEO="$fixtures/sample.mp4"
-          export VL_COMPATIBLE_SCRUB_TEST_VIDEO="$fixtures/03-vp9.webm"
-          export VL_RELIABILITY_FIXTURES="$fixtures"
-          export VL_LONG_PREVIEW_FIXTURES="$fixtures/long"
-          swift test --disable-sandbox
+          sh tools/check-project.sh native --fixtures "$fixtures"
       - name: Test Python index tools
-        run: PYTHONPATH="$PWD/Index" python -B -m unittest discover -s Index/tests
+        run: PYTHON=python sh tools/check-project.sh index
       - name: Build and verify DMG
         run: |
           sh build-app.sh
           app="dist/Video Locator.app/Contents"
-          codesign --verify --deep --strict "dist/Video Locator.app"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Info.plist")" = 14.0
-          test "$(/usr/libexec/PlistBuddy -c 'Print :VideoLocatorReleaseRepository' "$app/Info.plist")" = "$VIDELOCATOR_RELEASE_REPOSITORY"
-          for executable in VideoLibrary VisualWorker; do
-            binary="$app/MacOS/$executable"
-            test "$(lipo -archs "$binary")" = "$EXPECTED_ARCH"
-            xcrun vtool -show-build "$binary" | grep -Eq 'minos[[:space:]]+14\.0$'
-          done
           printf '%s\n' "\"$RUNNER_TEMP/videolocator-fixtures/sample.mp4\"" |
             "$app/MacOS/VisualWorker" --embedding-frames |
             python -c 'import json, sys; clip=json.load(sys.stdin); assert clip["duration"] >= 20 and clip["frames"], clip'

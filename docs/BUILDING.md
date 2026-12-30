@@ -43,7 +43,11 @@ sh package-trial.sh
 
 The architecture-specific DMG and its `.sha256` file are written under `dist/`. The [macOS workflow](../.github/workflows/macos.yml) verifies both architectures. On the default branch it also records the verified release files. The packaging script mounts the image to verify the Finder layout and the app signature. `PACKAGING_PYTHON` can point to a separate interpreter with the same packaging tools installed.
 
+The packaging preflight is also available for an existing app with `sh tools/check-app.sh [APP_PATH]`. It checks the signature, component layout, executable architectures and minimum macOS version. Set `EXPECTED_ARCH` and `VIDELOCATOR_RELEASE_REPOSITORY` to check the intended build configuration.
+
 ## Run tests
+
+`sh tools/check-project.sh` runs the native, Python index and website checks together, reporting each result and returning a nonzero status if any check fails. It creates the same synthetic media as CI using FFmpeg and ffprobe, and removes the temporary fixtures on exit. `sh tools/check-project.sh native`, `sh tools/check-project.sh index` and `sh tools/check-project.sh website` run the individual checks. Use `native --fixtures DIR` with an existing complete set of fixtures, or `native -- --filter LibraryLanguageTests` to select a Swift test suite. `PYTHON` selects the Python interpreter, and an existing `PYTHONPATH` can supply optional inference dependencies.
 
 ```sh
 swift test --disable-sandbox
