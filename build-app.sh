@@ -2,13 +2,13 @@
 set -eu
 cd "$(dirname "$0")"
 
-app_version=0.4.2
+app_version=0.4.3
 if [ -n "${VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH:-}" ]; then
     if [ "${VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT:-}" != 1 ]; then
         printf '%s\n' 'Local Kit overrides require VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT=1 for a development build.' >&2
         exit 1
     fi
-    app_version=0.4.2-dev
+    app_version=0.4.3-dev
 fi
 
 build="$PWD/.build"
@@ -81,7 +81,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleIconFile</key><string>AppIcon.icns</string>
     <key>CFBundleShortVersionString</key><string>$app_version</string>
-    <key>CFBundleVersion</key><string>105</string>
+    <key>CFBundleVersion</key><string>106</string>
     <key>VideoLocatorReleaseRepository</key><string>$release_repository</string>
     <key>VideoLibraryManagedComponents</key><true/>
     <key>LSMinimumSystemVersion</key><string>$minimum_os</string>
@@ -97,6 +97,10 @@ PLIST
 strip -S "$app/Contents/MacOS/VideoLibrary"
 strip -S "$app/Contents/MacOS/VisualWorker"
 codesign --force --sign - "$app/Contents/MacOS/VisualWorker"
+if [ "${NFP_ENABLE_LIBMPV:-0}" = 1 ]; then
+    [ -n "${NFP_COMPATIBILITY_ARCHIVE:-}" ] || exit 2
+    python3 "$kit_source/Scripts/stage-compatibility-runtime.py" "$NFP_COMPATIBILITY_ARCHIVE" "$app"
+fi
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"
 if [ -e "$destination" ]; then mv "$destination" "$stage/previous.app"; fi

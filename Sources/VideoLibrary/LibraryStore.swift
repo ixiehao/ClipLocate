@@ -182,6 +182,10 @@ final class LibraryStore: ObservableObject {
     private var seekTask: Task<Void, Never>?
     private var seekRequestID: UUID?
     private var displayedStillTime = 0.0
+    @Published private(set) var g0ConfirmedSourceTime: Double?
+    #if NFP_LIBMPV_COMPATIBILITY
+    private var g0Window: CompatibilityWindow?
+    #endif
     private var resumeAfterSeek = false
     private let scrubRequests = ClipScrubRequests()
     private var compatiblePrefetch: Task<Void, Never>?
@@ -305,6 +309,7 @@ final class LibraryStore: ObservableObject {
         !isSwitchingLibrary && canBrowseFrames && !seekingPreview && !isScrubbing && !sharedPreviewUnconfirmed && !checkingPreviewIndex &&
             previewIndexWriteWarning == nil && !isMovingCurrentVideo && video?.isPending == false
     }
+    var canAddOrdinaryMark: Bool { canSetCover && (player != nil || g0ConfirmedSourceTime != nil) }
     var sharedPreviewUnconfirmed: Bool {
         if let session = sharedPlayback {
             return !session.isReady || session.player.currentItem == nil || session.isSeeking || session.activeScrub != nil || session.notice != nil
@@ -945,6 +950,10 @@ final class LibraryStore: ObservableObject {
     }
 
     private func clearMediaPreview() {
+        #if NFP_LIBMPV_COMPATIBILITY
+        g0Window?.close();g0Window=nil
+        #endif
+        g0ConfirmedSourceTime=nil
         markingDisk.stop()
         compatiblePrefetch?.cancel()
         compatiblePrefetch = nil
@@ -1555,6 +1564,7 @@ final class LibraryStore: ObservableObject {
     }
 
     private func scrubPreview(at time: Double) {
+        g0ConfirmedSourceTime=nil
         guard canBrowseFrames, let duration, time.isFinite, time >= 0 else { return }
         if !isScrubbing {
             let previous = player?.currentTime().seconds ?? displayedStillTime
@@ -1611,6 +1621,7 @@ final class LibraryStore: ObservableObject {
     }
 
     private func showStillFrame(_ image: NSImage, at time: Double) {
+        g0ConfirmedSourceTime=nil
         displayedStillTime = time
         if stillPreview !== image { stillPreview = image }
     }
@@ -1644,7 +1655,48 @@ final class LibraryStore: ObservableObject {
         releaseSharedPreviewPriority()
     }
 
+    #if NFP_LIBMPV_COMPATIBILITY
+    @discardableResult
+    func openG0Compatibility(runtime:CompatibilityRuntime?=nil,showError:Bool=true,language: PlayerLanguage = .system) -> CompatibilityWindow? {
+        guard !isSwitchingLibrary, let file=previewFile ?? previewVideo else{return nil}
+        do {
+            let source=try file.checkedURL()
+            let start=previewTime ?? displayedStillTime
+            let window=try CompatibilityWindow.open(source:source,start:start,runtime:runtime,language:language){ [weak self] selection in
+                guard let self,self.video?.id==file.id,
+                      let checked=try? file.checkedURL(),checked==selection.source,
+                      let image=VideoLocatorG0Bridge.image(selection) else{return}
+                self.cancelPreviewSeek()
+                self.sharedPlaybackObservers.removeAll()
+                self.sharedPlayback?.close()
+                self.sharedPlayback=nil
+                self.sharedTransportBusy=false
+                self.player?.pause()
+                self.player?.replaceCurrentItem(with:nil)
+                self.player=nil
+                self.previewFile=file
+                self.duration=selection.duration
+                self.previewError=nil
+                self.loadingPreview=false
+                self.previewSeekFailed=false
+                self.selectedHitTime=selection.relativeSeconds
+                self.showStillFrame(image,at:selection.relativeSeconds)
+                self.g0ConfirmedSourceTime=selection.relativeSeconds
+                self.noteMarkingActivity()
+            }
+            // Replace the previous G0 window and touch native preview state only
+            // after verification succeeded and the new window is open.
+            g0Window?.close()
+            cancelPreviewSeek()
+            player?.pause()
+            g0Window=window
+            return window
+        }catch{if showError{CompatibilityWindow.showError(error, language: language)};return nil}
+    }
+    #endif
+
     func seekPreview(_ time: Double, resumePlayback: Bool = false, allowApproximate: Bool = true) {
+        g0ConfirmedSourceTime=nil
         previewInteractionRevision &+= 1
         guard !isSwitchingLibrary, let previewFile, canBrowseFrames, time.isFinite, time >= 0 else { return }
         noteMarkingActivity()
@@ -1708,14 +1760,17 @@ final class LibraryStore: ObservableObject {
     func addMark(_ label: String, onStaged: () -> Void) {
         let text = label.trimmingCharacters(in: .whitespacesAndNewlines).precomposedStringWithCanonicalMapping
         let isCover = text == ManualMark.coverLabel
-        guard canSetCover, let video, player != nil || isCover else { return }
+        guard canSetCover, let video, isCover || canAddOrdinaryMark else { return }
+        if g0ConfirmedSourceTime != nil {
+            guard let file=previewFile,(try? file.checkedURL()) != nil else {errorMessage="源文件已变化，请重新打开。";return}
+        }
         guard !text.isEmpty else { errorMessage = "请输入标记标签。"; return }
         guard text.unicodeScalars.count <= 80, !text.unicodeScalars.contains(where: { $0.value < 32 }) else {
             errorMessage = "标签最多 80 个字符，不能包含换行或控制字符。"
             return
         }
         if let player, player.rate != 0 { player.pause() }
-        let at = player?.currentTime().seconds ?? boundedPreviewTime(previewTime ?? 0, duration: duration)
+        let at = g0ConfirmedSourceTime ?? player?.currentTime().seconds ?? boundedPreviewTime(previewTime ?? 0, duration: duration)
         guard at.isFinite, at >= 0 else { errorMessage = "当前时间不可用，请稍后重试。"; return }
         let target = MarkTarget(video)
         lastEditedVideo = target
