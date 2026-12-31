@@ -27,7 +27,7 @@ sh build-app.sh
 
 Set `VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH` to an absolute Kit checkout only while changing the Kit itself; the dependency then resolves locally instead of from GitHub. To package that development build, also set `VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT=1`. The resulting app uses the version suffix `-dev`.
 
-One Kit session is shared by the compact and expanded previews. The existing library, search, index verification, draft and mark submission still own their original data, and the timeline, 12/24/48 quick browse and marked thumbnails remain available. The embedded filmstrip adds full/local time ranges, true-frame thumbnail seeks, hover previews and filtering of visible marks. A media file the session cannot open falls back to the original native and compatible-still paths. Marking checks the current source, confirmed transport and original database preconditions; no new database schema or bridge connection is needed. `build-app.sh` bundles the Kit resources plus the Kit and vendored MediaPlayback MIT licenses; the frozen Kit source supplies the MIT license.
+One Kit session is shared by the compact and expanded previews. The existing library, search, index verification, draft and mark submission still own their original data, and the timeline and marked thumbnails remain available. The 12/24/48 quick browse panel is hidden. The embedded filmstrip adds full/local time ranges, pointer-position seeking, hover previews and filtering of visible marks. A media file the session cannot open falls back to the original native and compatible-still paths. Marking checks the current source, confirmed transport and original database preconditions; no new database schema or bridge connection is needed. `build-app.sh` bundles the Kit resources plus the Kit and vendored MediaPlayback MIT licenses; the frozen Kit source supplies the MIT license.
 
 
 ## Package a DMG
@@ -57,7 +57,7 @@ python3 .github/scripts/check-website.py
 
 Use synthetic or licensed media for playback tests. FFmpeg and these environment variables enable media-dependent tests. See the [Swift tests](../Tests/VideoLibraryTests) for the fixture expectations.
 
-The `MediaPlayback` Swift target supplies wheel and trackpad input, timecode formatting, and native seeking. NextFramePlayerKit handles native preview seeking, while Video Locator handles compatible still-frame seeking. To check input routing, scroll over the video in both preview sizes, then scroll over **Quick Browse** and a marked thumbnail strip. Check that Option reduces the seek distance and that the thumbnail strips still scroll horizontally.
+The `MediaPlayback` Swift target supplies wheel and trackpad input, timecode formatting, and native seeking. NextFramePlayerKit handles native preview seeking, while Video Locator handles compatible still-frame seeking. To check input routing, scroll over the video in both preview sizes, then scroll over the filmstrip and a marked thumbnail strip. Check that Option reduces the seek distance and that the marked thumbnails still scroll horizontally.
 
 | Variable | Fixture |
 | --- | --- |
