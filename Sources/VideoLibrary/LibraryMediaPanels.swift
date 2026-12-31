@@ -147,6 +147,14 @@ struct LibraryPreviewPane: View {
                 Text(store.video?.name ?? VL("片段预览")).font(.headline).lineLimit(1)
                     .truncationMode(.middle).accessibilityAddTraits(.isHeader)
                 Spacer()
+                #if NFP_LIBMPV_COMPATIBILITY
+                Button(PlayerText.string("Compatibility Playback", language: PlayerText.systemLanguage(preferences: [LibraryLocalization.shared.language.rawValue]))) {
+                    store.openG0Compatibility(language: PlayerText.systemLanguage(preferences: [LibraryLocalization.shared.language.rawValue]))
+                }
+                    .controlSize(.small)
+                    .disabled(store.previewVideo == nil || store.loadingPreview || store.isSwitchingLibrary)
+                    .accessibilityIdentifier("videolocator-g0-compatibility")
+                #endif
                 Button { expandedPlayer = true } label: { LibraryActionLabel(title: VL("放大观看"), icon: "arrows-maximize") }
                     .controlSize(.small)
                     .disabled(!store.canBrowseFrames || store.loadingPreview)
@@ -358,7 +366,7 @@ struct LibraryPreviewPane: View {
         return !value.isEmpty && value != ManualMark.coverLabel && canMark
     }
 
-    private var canMark: Bool { store.canSetCover && store.player != nil }
+    private var canMark: Bool { store.canAddOrdinaryMark }
 
     private var addMarkButton: some View {
         Button { submitMark() } label: { LibraryActionLabel(title: VL("标记当前画面"), icon: "plus") }

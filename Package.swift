@@ -5,11 +5,14 @@ import Foundation
 // The preview player is NextFramePlayerKit, pinned to the public Kit release
 // (Kit-v0.2.2). Set VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH only while developing the
 // Kit itself; the default build resolves the published revision below.
-let kitRevision = "07faf3ae5a20dd6d3c6cf2af4698e2e7e53428ed"
+let kitRevision = "02d21d35ad30b232ad9f635de3ba6a5cdeaa71f9"
 let playerPath = ProcessInfo.processInfo.environment["VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH"].flatMap { $0.isEmpty ? nil : $0 }
 let playerDependency: Package.Dependency = playerPath.map { .package(path: $0) }
     ?? .package(url: "https://github.com/ixiehao/NextFramePlayer.git", revision: kitRevision)
 let playerPackage = playerPath.map { URL(fileURLWithPath: $0).standardizedFileURL.lastPathComponent } ?? "NextFramePlayer"
+
+let compatibilitySettings: [SwiftSetting] = ProcessInfo.processInfo.environment["NFP_ENABLE_LIBMPV"] == "1"
+    ? [.define("NFP_LIBMPV_COMPATIBILITY")] : []
 
 let package = Package(
     name: "VideoLocator",
@@ -20,8 +23,8 @@ let package = Package(
         .target(name: "MediaPlayback", path: "Vendor/MediaPlayback/Sources"),
         .executableTarget(name: "VideoLibrary",
                           dependencies: ["MediaPlayback", .product(name: "NextFramePlayerKit", package: playerPackage)],
-                          resources: [.copy("Localization")]),
+                          resources: [.copy("Localization")], swiftSettings: compatibilitySettings),
         .executableTarget(name: "VisualWorker"),
-        .testTarget(name: "VideoLibraryTests", dependencies: ["VideoLibrary"])
+        .testTarget(name: "VideoLibraryTests", dependencies: ["VideoLibrary"], swiftSettings: compatibilitySettings)
     ]
 )
