@@ -970,7 +970,7 @@ private struct SharedClipFilmstrip: View {
             EmbeddedFilmstrip(session: session,
                               markers: markers.filter { !store.hiddenFilmstripLabels.contains($0.label) },
                               range: store.sharedFilmstripRange, timelineLabel: VL("胶片预览"),
-                              timelineHelp: VL("单击缩略图跳到实际画面，拖动或滚动可浏览"),
+                              timelineHelp: VL("点击白线所在位置跳转，拖动或滚动可浏览"),
                               nearbyLabel: VL("附近标记"), isEnabled: !store.isSwitchingLibrary && store.canBrowseFrames,
                               onActivate: store.activateSharedFilmstrip,
                               onSelectMarker: { store.seekPreview($0, allowApproximate: false) })
@@ -984,11 +984,13 @@ private struct SharedClipFilmstrip: View {
 @ViewBuilder
 private func clipTimelineDetails(_ store: LibraryStore, video: Video, remove: @escaping (ManualMark) -> Void) -> some View {
     PreviewIndexNotice(store: store)
-    let duration = store.duration.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
-    if store.loadingPreview || (store.canBrowseFrames && duration != nil) {
-        QuickFrames(video: store.quickBrowseFile ?? video, duration: duration, canSeek: store.canBrowseFrames,
-                    selectedTime: store.previewTime,
-                    nativeAsset: store.player?.currentItem?.asset) { store.seekPreview($0) }
+    if showsQuickBrowse {
+        let duration = store.duration.flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+        if store.loadingPreview || (store.canBrowseFrames && duration != nil) {
+            QuickFrames(video: store.quickBrowseFile ?? video, duration: duration, canSeek: store.canBrowseFrames,
+                        selectedTime: store.previewTime,
+                        nativeAsset: store.player?.currentItem?.asset) { store.seekPreview($0) }
+        }
     }
     let marks = store.ordinaryMarks
     if !store.checkingPreviewIndex, store.previewError == nil, video.hitTime != nil || !marks.isEmpty {
@@ -998,3 +1000,6 @@ private func clipTimelineDetails(_ store: LibraryStore, video: Video, remove: @e
                      select: { store.seekPreview($0) }, remove: remove)
     }
 }
+
+// Keep the old thumbnail browser available for future use while the filmstrip is the visible browser.
+private let showsQuickBrowse = false

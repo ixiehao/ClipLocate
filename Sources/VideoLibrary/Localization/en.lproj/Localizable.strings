@@ -250,7 +250,7 @@
 "影片需先完成文件索引。" = "Index the video before marking it.";
 "待复核" = "Needs Review";
 "快速浏览" = "Quick Browse";
-"快速浏览与手动标记" = "Quick browse and manual marking";
+"胶片预览与手动标记" = "Filmstrip and manual marking";
 "快速重新扫描" = "Quick Rescan";
 "恢复自动封面" = "Restore Automatic Cover";
 "所有视频均已建立画面索引" = "All videos are visually indexed";
@@ -624,7 +624,7 @@
 "这条标记正在提交，请在保存结束后删除。" = "This mark is being saved. Wait for it to finish before deleting it.";
 "这部影片还有未保存的标记。请保存标记后重试。" = "This video has unsaved marks. Save them and try again.";
 "退出 {1}" = "Quit {1}";
-"选中视频后，可在右侧调整快速浏览的缩略图数量，点击画面跳转；点击「放大观看」可使用更大的播放器。" = "Select a video and choose how many thumbnails to show. Click a frame to jump to it. Choose Enlarge to open a larger player.";
+"选中视频后，可在右侧胶片预览中悬停查看画面，点击白线所在位置跳转；点击「放大观看」可使用更大的播放器。" = "Select a video and hover over the filmstrip to preview frames. Click at the white line to seek there. Choose Enlarge to open a larger player.";
 "选择 Video Locator 导出的标签 JSON。已有标签会保留并跳过。" = "Select a Video Locator tag JSON file. Existing tags are retained.";
 "选择一个本机文件夹存放索引。" = "Select a local folder for the index.";
 "选择一个视频查看预览。" = "Select a video to preview it.";
@@ -753,5 +753,5 @@
 "30 秒" = "30 Seconds";
 "显示全部标签" = "Show All Labels";
 "显示标签" = "Show Labels";
-"单击缩略图跳到实际画面，拖动或滚动可浏览" = "Click a thumbnail to seek to its actual frame. Drag or scroll to browse.";
+"点击白线所在位置跳转，拖动或滚动可浏览" = "Click at the white line to seek. Drag or scroll to browse.";
 "附近标记" = "Nearby Markers";
