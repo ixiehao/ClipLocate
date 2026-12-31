@@ -33,4 +33,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://ixiehao.github.io/VideoLocator/sitemap.xml
+Sitemap: https://ixiehao.github.io/ClipLocate/sitemap.xml

@@ -1,18 +1,20 @@
-# Video Locator
+# ClipLocate
+
+> Los instaladores y las capturas anteriores pueden mostrar el nombre anterior VideoLocator. El proyecto y las descargas siguen disponibles aquí.
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="../../website/assets/share-find-videos-es.png" width="820" alt="Video Locator — Encuentra vídeos por etiqueta o escena y salta al momento buscado." />
+<img src="../../website/assets/share-find-videos-es.png" width="820" alt="ClipLocate — Encuentra vídeos por etiqueta o escena y salta al momento buscado." />
 
-[Sitio web](https://ixiehao.github.io/VideoLocator/) · [Descarga y notas de la versión](https://github.com/ixiehao/VideoLocator/releases/latest)
+[Sitio web](https://ixiehao.github.io/ClipLocate/) · [Descarga y notas de la versión](https://github.com/ixiehao/ClipLocate/releases/latest)
 
-**¿En qué vídeo estaba esa escena que recuerdas?** Video Locator te ayuda a organizar tu videoteca personal en el Mac. Añade tus propias etiquetas a los momentos importantes o activa la búsqueda visual para reconocer escenas en los vídeos indexados. Busca una etiqueta o describe la escena y haz clic en un resultado para ir a ese punto del vídeo original.
+**¿En qué vídeo estaba esa escena que recuerdas?** ClipLocate te ayuda a organizar tu videoteca personal en el Mac. Añade tus propias etiquetas a los momentos importantes o activa la búsqueda visual para reconocer escenas en los vídeos indexados. Busca una etiqueta o describe la escena y haz clic en un resultado para ir a ese punto del vídeo original.
 
-Para ver de un vistazo los momentos destacados de toda una carpeta, [ShotMap](https://ixiehao.github.io/ShotMap/es/) reúne los fotogramas elegidos en un mosaico por vídeo, con códigos de tiempo opcionales.
+Para ver de un vistazo los momentos destacados de toda una carpeta, [ClipArray](https://ixiehao.github.io/ClipArray/es/) reúne los fotogramas elegidos en un mosaico por vídeo, con códigos de tiempo opcionales.
 
 ## Instalación
 
-Elige el DMG para **Apple Silicon** o **Intel** en la página de la versión. Ambos requieren macOS 14 o posterior. Abre el DMG y arrastra Video Locator a Aplicaciones. La página de la versión incluye las sumas SHA-256. La aplicación está firmada ad hoc y carece de notarización de Apple.
+Elige el DMG para **Apple Silicon** o **Intel** en la página de la versión. Ambos requieren macOS 14 o posterior. Abre el DMG y arrastra ClipLocate a Aplicaciones. La página de la versión incluye las sumas SHA-256. La aplicación está firmada ad hoc y carece de notarización de Apple.
 
 
 La tira de fotogramas muestra el vídeo completo o intervalos de 10 o 30 segundos. Pulsa una miniatura o etiqueta para ir a ese momento. Las vistas normal y ampliada comparten la posición.

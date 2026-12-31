@@ -1,8 +1,10 @@
-# Video Locator
+# ClipLocate
+
+以前のインストーラーやスクリーンショットには旧名称 VideoLocator が表示されることがあります。プロジェクトとダウンロードはこのサイトで引き続き提供します。
 
 > Mac用の個人動画ライブラリ。大切な場面に手動でタグを付けたり、インデックスを作成した動画を内容で検索したりして、結果を開くと元動画の該当時刻へ移動します。動画、タグ、インデックスはMac上に保存されます。
 
-<https://ixiehao.github.io/VideoLocator/ja/>
+<https://ixiehao.github.io/ClipLocate/ja/>
 
 ## 特徴
 
@@ -30,15 +32,15 @@ Appleシリコン搭載Macで場面検索を有効にし、インデックスを
 
 ## ダウンロード
 
-- [Mac版をダウンロード](https://github.com/ixiehao/VideoLocator/releases/latest)
+- [Mac版をダウンロード](https://github.com/ixiehao/ClipLocate/releases/latest)
 - Appleシリコン・Intel搭載Mac · macOS 14以降
 - リリースページでお使いのMacに合ったDMGを選び、アプリを「アプリケーション」にドラッグしてください。アプリはアドホック署名済みで、Appleの公証は受けていません。
 
 ## 関連アプリ
 
-- [ShotMap](https://ixiehao.github.io/ShotMap/ja/) で選んだコマをタイムコード付きの一覧画像にまとめられます。
+- [ClipArray](https://ixiehao.github.io/ClipArray/ja/) で選んだコマをタイムコード付きの一覧画像にまとめられます。
 
 ## ソース
 
-- [GitHubリポジトリ](https://github.com/ixiehao/VideoLocator)
-- [設定ガイド](https://github.com/ixiehao/VideoLocator#search-inside-videos-with-a-model)
+- [GitHubリポジトリ](https://github.com/ixiehao/ClipLocate)
+- [設定ガイド](https://github.com/ixiehao/ClipLocate#search-inside-videos-with-a-model)

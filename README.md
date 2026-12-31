@@ -1,24 +1,26 @@
-# Video Locator
+# ClipLocate
 
-**Which video has the moment you remember?** Video Locator helps you organize your personal video library on your Mac. Add your own tags to key moments, or enable visual search so the app can recognize scenes in indexed footage. Search for a tag or describe what you remember, then click a result to jump to its timestamp in the original video.
+> Previously released installers and screenshots may still display the former name VideoLocator. The project and downloads continue at this address.
 
-Want to see the highlights from a whole folder at a glance? [ShotMap](https://ixiehao.github.io/ShotMap/) turns the frames you choose into one contact sheet per video, with optional timecodes.
+**Which video has the moment you remember?** ClipLocate helps you organize your personal video library on your Mac. Add your own tags to key moments, or enable visual search so the app can recognize scenes in indexed footage. Search for a tag or describe what you remember, then click a result to jump to its timestamp in the original video.
 
-[Website](https://ixiehao.github.io/VideoLocator/) · [Download for Mac](https://github.com/ixiehao/VideoLocator/releases/latest) · [Report an issue](https://github.com/ixiehao/VideoLocator/issues)
+Want to see the highlights from a whole folder at a glance? [ClipArray](https://ixiehao.github.io/ClipArray/) turns the frames you choose into one contact sheet per video, with optional timecodes.
+
+[Website](https://ixiehao.github.io/ClipLocate/) · [Download for Mac](https://github.com/ixiehao/ClipLocate/releases/latest) · [Report an issue](https://github.com/ixiehao/ClipLocate/issues)
 
 [English](README.md) · [简体中文](docs/i18n/README.zh-CN.md) · [Français](docs/i18n/README.fr.md) · [Русский](docs/i18n/README.ru.md) · [Español](docs/i18n/README.es.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md)
 
-<img src="website/assets/share-find-videos-en.png" width="820" alt="Video Locator — Find videos by tag or scene, and jump to the matching moment." />
+<img src="website/assets/share-find-videos-en.png" width="820" alt="ClipLocate — Find videos by tag or scene, and jump to the matching moment." />
 
-<img src="website/assets/library-en.webp" width="760" alt="Video Locator library with a video selected, a frame preview, and manual tags">
+<img src="website/assets/library-en.webp" width="760" alt="ClipLocate library with a video selected, a frame preview, and manual tags">
 
 ## Install
 
-Choose the **Apple Silicon** or **Intel** DMG from [GitHub Releases](https://github.com/ixiehao/VideoLocator/releases/latest). Both builds require macOS 14 or later. Open it and drag Video Locator to Applications. The release page includes a SHA-256 checksum. The app is ad-hoc signed and has not been notarized by Apple.
+Choose the **Apple Silicon** or **Intel** DMG from [GitHub Releases](https://github.com/ixiehao/ClipLocate/releases/latest). Both builds require macOS 14 or later. Open it and drag ClipLocate to Applications. The release page includes a SHA-256 checksum. The app is ad-hoc signed and has not been notarized by Apple.
 
 Libraries, system-supported previews, and manual tags work right away. The **Language** menu offers English, 简体中文, 繁體中文, and 日本語. To check for a new release, choose **Help → Check for Updates…**.
 
-Choose **Video Locator → About Video Locator** to copy the installed version, find official links, or read bundled licenses.
+Choose **ClipLocate → About ClipLocate** to copy the installed version, find official links, or read bundled licenses.
 
 ## Browse and mark footage
 
@@ -36,7 +38,7 @@ The list and grid sort by name by default. You can also sort by modification dat
 
 Optional visual search requires Apple Silicon. The Intel build supports libraries, system-supported previews, and manual tags.
 
-1. Install the standard macOS build of **Python 3.14** and run it natively on Apple Silicon. In Video Locator, open **Models & Runtimes** and choose **Recheck**.
+1. Install the standard macOS build of **Python 3.14** and run it natively on Apple Silicon. In ClipLocate, open **Models & Runtimes** and choose **Recheck**.
 2. Turn on **Enable Visual Search**, then select a model. Use **macOS Vision** for common scene and object keywords, or install **SigLIP 2 Base** and the **inference runtime** for queries written as descriptions.
 3. Choose **Build Visual Index** for a library. Select **Visual** in the search mode control. With SigLIP 2, you can search in English or Chinese, for example `snow-covered mountains` or `雪山`.
 4. Review the matching thumbnails. Results are grouped by video, and each thumbnail jumps to a matching timestamp. To keep a match, mark it with one of your own tags.
@@ -47,7 +49,7 @@ Matches depend on the model and sampled frames. Brief scenes may be missed, and 
 
 ### Automatic tag suggestions
 
-Video Locator has an experimental SigLIP 2 workflow that uses manually labeled examples from a library to suggest the same tags at timestamps in other videos. Automatic tag suggestions are paused and have no user-facing control in this release. The released model workflow finds matching frames for you to review and tag.
+ClipLocate has an experimental SigLIP 2 workflow that uses manually labeled examples from a library to suggest the same tags at timestamps in other videos. Automatic tag suggestions are paused and have no user-facing control in this release. The released model workflow finds matching frames for you to review and tag.
 
 ## Models and dependencies
 
@@ -65,7 +67,7 @@ Video Locator has an experimental SigLIP 2 workflow that uses manually labeled e
 
 ## Build from source
 
-Clone the `main` branch or check out the tag for a current release to build the macOS app. See the [build, packaging and test guide](docs/BUILDING.md). The `v0.3.95` tag records the first binary release. The open-source application is available on [`main`](https://github.com/ixiehao/VideoLocator/tree/main).
+Clone the `main` branch or check out the tag for a current release to build the macOS app. See the [build, packaging and test guide](docs/BUILDING.md). The `v0.3.95` tag records the first binary release. The open-source application is available on [`main`](https://github.com/ixiehao/ClipLocate/tree/main).
 
 ## Where your data stays
 
@@ -79,4 +81,4 @@ See the [maintainer documentation](docs/README.md) for testing, packaging, and p
 
 ## License
 
-Video Locator is free and open source under the [MIT License](LICENSE). Third-party components retain their own licenses. [Third-party components](docs/BUILDING.md#third-party-components)
+ClipLocate is free and open source under the [MIT License](LICENSE). Third-party components retain their own licenses. [Third-party components](docs/BUILDING.md#third-party-components)

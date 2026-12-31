@@ -1,8 +1,10 @@
-# Video Locator
+# ClipLocate
+
+此前发布的安装包和截图可能仍显示旧名称 VideoLocator。项目和下载入口在此继续提供。
 
 > Mac 私人视频素材库：在本机给重要片段手动加标签，也可开启画面检索，让模型自动识别已索引的画面。搜到结果后，点击就能跳回原片对应时间点。原视频、标签和索引都保存在本地。
 
-<https://ixiehao.github.io/VideoLocator/zh/>
+<https://ixiehao.github.io/ClipLocate/zh/>
 
 ## 特点
 
@@ -30,15 +32,15 @@
 
 ## 下载
 
-- [下载 Mac 版](https://github.com/ixiehao/VideoLocator/releases/latest)
+- [下载 Mac 版](https://github.com/ixiehao/ClipLocate/releases/latest)
 - Apple 芯片与 Intel · macOS 14 或更新版本
 - 在发布页选择对应处理器的 DMG，把应用拖入「应用程序」。应用采用 ad-hoc 签名，尚未通过 Apple 公证。
 
 ## 相关应用
 
-- [ShotMap](https://ixiehao.github.io/ShotMap/zh/) 可以把选好的精华帧整理成一张可带时间码的分镜图。
+- [ClipArray](https://ixiehao.github.io/ClipArray/zh/) 可以把选好的精华帧整理成一张可带时间码的分镜图。
 
 ## 源码
 
-- [GitHub 仓库](https://github.com/ixiehao/VideoLocator)
-- [画面检索配置指南](https://github.com/ixiehao/VideoLocator/blob/main/docs/i18n/README.zh-CN.md#选择模型和推理库)
+- [GitHub 仓库](https://github.com/ixiehao/ClipLocate)
+- [画面检索配置指南](https://github.com/ixiehao/ClipLocate/blob/main/docs/i18n/README.zh-CN.md#选择模型和推理库)

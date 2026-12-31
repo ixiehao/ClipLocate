@@ -6,11 +6,11 @@ from xml.etree import ElementTree
 
 
 ROOT = Path('website').resolve()
-BASE = 'https://ixiehao.github.io/VideoLocator/'
+BASE = 'https://ixiehao.github.io/ClipLocate/'
 ROUTES = {'en': '', 'zh-Hans': 'zh/', 'ja': 'ja/'}
 ALTERNATES = {language: BASE + route for language, route in ROUTES.items()}
 ALTERNATES['x-default'] = BASE
-RELEASES = 'https://github.com/ixiehao/VideoLocator/releases/latest'
+RELEASES = 'https://github.com/ixiehao/ClipLocate/releases/latest'
 SHARE_IMAGES = {'en': 'share-find-videos-en.png', 'zh-Hans': 'share-find-videos-zh.png', 'ja': 'share-find-videos-ja.png'}
 
 README_LOCALES = {'en': '', 'zh': '.zh-CN', 'fr': '.fr', 'ru': '.ru', 'es': '.es', 'ja': '.ja', 'ko': '.ko'}

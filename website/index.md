@@ -1,8 +1,10 @@
-# Video Locator
+# ClipLocate
+
+Previously released installers and screenshots may still display the former name VideoLocator. The project and downloads continue at this address.
 
 > A personal video library for Mac: tag moments in your own footage or use optional scene recognition to find a shot you remember, then open a result at its timestamp in the original video. Files and indexes stay on your Mac.
 
-<https://ixiehao.github.io/VideoLocator/>
+<https://ixiehao.github.io/ClipLocate/>
 
 ## Features
 
@@ -30,15 +32,15 @@ On Apple Silicon, optional visual search recognizes content in indexed frames. W
 
 ## Download
 
-- [Download for Mac](https://github.com/ixiehao/VideoLocator/releases/latest)
+- [Download for Mac](https://github.com/ixiehao/ClipLocate/releases/latest)
 - Apple Silicon and Intel · macOS 14 or later
 - Choose the DMG for your Mac on the release page and drag the app to Applications. The app is ad-hoc signed and has not been notarized by Apple.
 
 ## Related
 
-- [ShotMap](https://ixiehao.github.io/ShotMap/) collects the frames you choose into one contact sheet per video.
+- [ClipArray](https://ixiehao.github.io/ClipArray/) collects the frames you choose into one contact sheet per video.
 
 ## Source
 
-- [GitHub repository](https://github.com/ixiehao/VideoLocator)
-- [Setup guide](https://github.com/ixiehao/VideoLocator#search-inside-videos-with-a-model)
+- [GitHub repository](https://github.com/ixiehao/ClipLocate)
+- [Setup guide](https://github.com/ixiehao/ClipLocate#search-inside-videos-with-a-model)

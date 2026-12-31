@@ -1,20 +1,22 @@
-# Video Locator
+# ClipLocate
+
+> 此前发布的安装包和截图可能仍显示旧名称 VideoLocator。项目和下载入口在此继续提供。
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="../../website/assets/share-find-videos-zh.png" width="820" alt="Video Locator — 按标签或画面快速找到视频，直接定位原片时间点。" />
+<img src="../../website/assets/share-find-videos-zh.png" width="820" alt="ClipLocate — 按标签或画面快速找到视频，直接定位原片时间点。" />
 
-[官网](https://ixiehao.github.io/VideoLocator/zh/) · [发布与下载](https://github.com/ixiehao/VideoLocator/releases/latest)
+[官网](https://ixiehao.github.io/ClipLocate/zh/) · [发布与下载](https://github.com/ixiehao/ClipLocate/releases/latest)
 
-**记得那个画面，怎么找到原视频？** Video Locator 帮你管理 Mac 上的私人视频素材库。给重要片段手动加标签，也可以开启画面检索，让模型自动识别已索引的画面。搜标签或输入对场景的描述，点击结果就能跳到原视频的对应时间点。视频、标签和索引保存在本地。
+**记得那个画面，怎么找到原视频？** ClipLocate 帮你管理 Mac 上的私人视频素材库。给重要片段手动加标签，也可以开启画面检索，让模型自动识别已索引的画面。搜标签或输入对场景的描述，点击结果就能跳到原视频的对应时间点。视频、标签和索引保存在本地。
 
-想快速看清一批视频各自有哪些精华画面？用 [ShotMap](https://ixiehao.github.io/ShotMap/zh/) 选定精华帧，为每段视频生成一张可带时间码的分镜图。
+想快速看清一批视频各自有哪些精华画面？用 [ClipArray](https://ixiehao.github.io/ClipArray/zh/) 选定精华帧，为每段视频生成一张可带时间码的分镜图。
 
-从 [GitHub Releases](https://github.com/ixiehao/VideoLocator/releases/latest) 按处理器选择 Apple Silicon 或 Intel 安装包。打开 DMG，把左侧的 Video Locator 拖到右侧「应用程序」。支持 macOS 14 或更新版本。两种安装包都支持轻量模式。可选的画面检索需要 Apple Silicon。素材库、快速预览和手动标签由 Swift 与 SQLite 处理。应用采用 ad-hoc 签名，尚未通过 Apple 公证。安装包包含应用、四种界面语言和组件清单。
+从 [GitHub Releases](https://github.com/ixiehao/ClipLocate/releases/latest) 按处理器选择 Apple Silicon 或 Intel 安装包。打开 DMG，把左侧的 ClipLocate 拖到右侧「应用程序」。支持 macOS 14 或更新版本。两种安装包都支持轻量模式。可选的画面检索需要 Apple Silicon。素材库、快速预览和手动标签由 Swift 与 SQLite 处理。应用采用 ad-hoc 签名，尚未通过 Apple 公证。安装包包含应用、四种界面语言和组件清单。
 
 工作台左侧选择素材库，中间浏览可搜索的列表或网格，右侧预览视频和时间标记。左侧目录列表随窗口高度伸展，「标签管理」和「模型与推理库」固定在侧栏底部。列表和网格优先显示「封面」标签指定的画面，其次显示搜索命中、第一处标记或自动封面。右侧预览随窗口宽度调整，视频信息紧凑显示，长路径可换行和复制。应用图标使用冰蓝横片与取景角标。[查看图标原稿](../../Resources/AppIcon.svg) 支持按文件名和相对路径搜索，按素材文件夹或修改日期筛选，每页读取 100 条。
 
-从「本地视频检索」升级时，先退出旧应用，再启动 Video Locator。新版沿用既有应用标识和本地数据目录，可直接读取旧版的索引、设置及已安装组件。
+从「本地视频检索」升级时，先退出旧应用，再启动 ClipLocate。新版沿用既有应用标识和本地数据目录，可直接读取旧版的索引、设置及已安装组件。
 
 素材列表和网格默认按名称升序排列。数字按数值排序，例如「片段2」排在「片段10」之前。结果栏右侧可选名称、修改时间、文件大小或所在文件夹，并可切换升序和降序。排序作用于全部匹配的影片，应用会记住上次的选择。画面搜索继续按相关度排列。
 
@@ -79,11 +81,11 @@ Mac 在可识别磁盘身份的移动硬盘上，将已验证的文件状态保�
 ## 菜单、语言与更新
 
 - 「语言」是独立菜单，默认跟随系统，也可手动选择 English、简体中文、繁體中文或日本語。选择立即生效并在重启后保留。
-- 在「文件」添加文件夹，在「编辑」聚焦搜索，在「显示」管理侧栏、预览和标签库。应用菜单的「关于 Video Locator」可以复制当前版本，打开官网、源码、问题反馈和开发者主页，并离线查看随包的「许可与致谢」。文案随当前应用语言即时刷新。
+- 在「文件」添加文件夹，在「编辑」聚焦搜索，在「显示」管理侧栏、预览和标签库。应用菜单的「关于 ClipLocate」可以复制当前版本，打开官网、源码、问题反馈和开发者主页，并离线查看随包的「许可与致谢」。文案随当前应用语言即时刷新。
 - 通过工具栏的「模型与推理库」，或「帮助 → 检查依赖…」，可检查本机 Python 和推理库、下载组件或导入已有组件。
 - 按 ⌘, 或点工具栏的「索引设置」打开同一个 macOS 设置窗口。
 - 索引设置会分别说明清除预览缓存、移除全部素材库和清除动作索引的影响。每项操作都在确认后执行。
-- 「帮助 → 检查更新…」从 Video Locator 的 GitHub 仓库读取公开发布信息。按需下载可能访问组件发布方。预览、建索引和检索均在本机完成。
+- 「帮助 → 检查更新…」从 ClipLocate 的 GitHub 仓库读取公开发布信息。按需下载可能访问组件发布方。预览、建索引和检索均在本机完成。
 
 开发验收可用 `--test-control /private/tmp/<隔离目录>/control` 打开独立的素材库登记，测试素材放在临时目录。旧工具仍可用 `--test-database <绝对路径>` 打开独立 SQLite 测试库。
 
@@ -128,4 +130,4 @@ Mac 在可识别磁盘身份的移动硬盘上，将已验证的文件状态保�
 
 ## 许可证
 
-Video Locator 免费开源，采用 [MIT 许可证](../../LICENSE)。第三方组件沿用各自的许可证。 [构建指南与第三方说明](../BUILDING.md)
+ClipLocate 免费开源，采用 [MIT 许可证](../../LICENSE)。第三方组件沿用各自的许可证。 [构建指南与第三方说明](../BUILDING.md)
