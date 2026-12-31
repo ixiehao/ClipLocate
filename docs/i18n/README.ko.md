@@ -4,7 +4,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="../../website/assets/share-find-videos-ko.png" width="820" alt="ClipLocate — 태그나 장면으로 영상을 찾고 해당 시점으로 이동하세요." />
+<img src="../../website/assets/share-cliplocate-ko.png" width="820" alt="ClipLocate — 태그나 장면으로 영상을 찾고 해당 시점으로 이동하세요." />
 
 [웹사이트](https://ixiehao.github.io/ClipLocate/) · [다운로드 및 릴리스 노트](https://github.com/ixiehao/ClipLocate/releases/latest)
 

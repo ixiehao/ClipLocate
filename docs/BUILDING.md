@@ -18,7 +18,7 @@ The buildable source is on the default branch. The `v0.3.95` tag predates source
 
 ### Preview player: NextFramePlayerKit
 
-Native previews run on [NextFramePlayerKit](https://github.com/ixiehao/NextFramePlayer), pinned to the public `Kit-v0.2.2` revision in `Package.swift` and locked in `Package.resolved`. The first build resolves the package from GitHub; no separate checkout is needed.
+Native previews run on [NextFramePlayerKit](https://github.com/ixiehao/ClipGlance), pinned to the public `Kit-v0.2.2` revision in `Package.swift` and locked in `Package.resolved`. The first build resolves the package from GitHub; no separate checkout is needed.
 
 ```sh
 swift package resolve

@@ -2,7 +2,7 @@
 
 Find the moment you need in your local video library. Browse and tag frames manually, or search indexed footage by describing what you want to see. Click a result to jump to its timestamp.
 
-[Website](https://ixiehao.github.io/VideoLocator/) · [Download for Mac](https://github.com/ixiehao/VideoLocator/releases/latest) · [Report an issue](https://github.com/ixiehao/VideoLocator/issues) · [简体中文](docs/i18n/README.zh-CN.md)
+[Website](https://ixiehao.github.io/ClipLocate/) · [Download for Mac](https://github.com/ixiehao/ClipLocate/releases/latest) · [Report an issue](https://github.com/ixiehao/ClipLocate/issues) · [简体中文](docs/i18n/README.zh-CN.md)
 
 <img src="website/assets/library-en.webp" width="760" alt="Video Locator library with a video selected, a frame preview, and manual tags">
 
@@ -55,7 +55,7 @@ Video Locator has an experimental SigLIP 2 workflow that uses manually labeled e
 
 ## Build from source
 
-Clone the `main` branch to build the macOS app. See the [build, packaging and test guide](docs/BUILDING.md). The `v0.3.95` tag records the first binary release. The open-source application is available on [`main`](https://github.com/ixiehao/VideoLocator/tree/main).
+Clone the `main` branch to build the macOS app. See the [build, packaging and test guide](docs/BUILDING.md). The `v0.3.95` tag records the first binary release. The open-source application is available on [`main`](https://github.com/ixiehao/ClipLocate/tree/main).
 
 ## Where your data stays
 

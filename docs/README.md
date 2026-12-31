@@ -1,4 +1,4 @@
-# Video Locator 维护文档
+# ClipLocate 维护文档
 
 - [产品和使用说明](../README.md) · [公开仓库首页稿](distribution/README.md) · [问题反馈](https://github.com/ixiehao/ClipLocate/issues)
 - [构建、测试与第三方组件](BUILDING.md) · [官网源码与预览](WEBSITE.md) · [GitHub 远端与发布对接说明](GITHUB-REMOTE.md)

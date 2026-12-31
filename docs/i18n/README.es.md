@@ -4,7 +4,7 @@
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="../../website/assets/share-find-videos-es.png" width="820" alt="ClipLocate — Encuentra vídeos por etiqueta o escena y salta al momento buscado." />
+<img src="../../website/assets/share-cliplocate-es.png" width="820" alt="ClipLocate — Encuentra vídeos por etiqueta o escena y salta al momento buscado." />
 
 [Sitio web](https://ixiehao.github.io/ClipLocate/) · [Descarga y notas de la versión](https://github.com/ixiehao/ClipLocate/releases/latest)
 

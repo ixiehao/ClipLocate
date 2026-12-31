@@ -1,4 +1,4 @@
-name: Deploy Video Locator website
+name: Deploy ClipLocate website
 
 on:
   push:

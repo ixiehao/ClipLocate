@@ -10,7 +10,7 @@ Want to see the highlights from a whole folder at a glance? [ClipArray](https://
 
 [English](README.md) · [简体中文](docs/i18n/README.zh-CN.md) · [Français](docs/i18n/README.fr.md) · [Русский](docs/i18n/README.ru.md) · [Español](docs/i18n/README.es.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md)
 
-<img src="website/assets/share-find-videos-en.png" width="820" alt="ClipLocate — Find videos by tag or scene, and jump to the matching moment." />
+<img src="website/assets/share-cliplocate-en.png" width="820" alt="ClipLocate — Find videos by tag or scene, and jump to the matching moment." />
 
 <img src="website/assets/library-en.webp" width="760" alt="ClipLocate library with a video selected, a frame preview, and manual tags">
 

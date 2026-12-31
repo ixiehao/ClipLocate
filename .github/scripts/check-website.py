@@ -11,7 +11,7 @@ ROUTES = {'en': '', 'zh-Hans': 'zh/', 'ja': 'ja/'}
 ALTERNATES = {language: BASE + route for language, route in ROUTES.items()}
 ALTERNATES['x-default'] = BASE
 RELEASES = 'https://github.com/ixiehao/ClipLocate/releases/latest'
-SHARE_IMAGES = {'en': 'share-find-videos-en.png', 'zh-Hans': 'share-find-videos-zh.png', 'ja': 'share-find-videos-ja.png'}
+SHARE_IMAGES = {'en': 'share-cliplocate-en.png', 'zh-Hans': 'share-cliplocate-zh.png', 'ja': 'share-cliplocate-ja.png'}
 
 README_LOCALES = {'en': '', 'zh': '.zh-CN', 'fr': '.fr', 'ru': '.ru', 'es': '.es', 'ja': '.ja', 'ko': '.ko'}
 
@@ -136,7 +136,7 @@ class Page(HTMLParser):
 for language, route in ROUTES.items():
     Page(ROOT / route / 'index.html').check(language, route)
 for locale, suffix in README_LOCALES.items():
-    share_name = f'share-find-videos-{locale}.png'
+    share_name = f'share-cliplocate-{locale}.png'
     check_share_image(share_name)
     readme = ROOT.parent / 'README.md' if not suffix else ROOT.parent / 'docs' / 'i18n' / f'README{suffix}.md'
     parser = Page(readme)
