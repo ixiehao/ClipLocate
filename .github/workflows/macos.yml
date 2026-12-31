@@ -32,7 +32,7 @@ jobs:
             developer: /Applications/Xcode_26.3.app/Contents/Developer
     env:
       DEVELOPER_DIR: ${{ matrix.developer }}
-      VIDELOCATOR_RELEASE_REPOSITORY: ixiehao/VideoLocator
+      VIDELOCATOR_RELEASE_REPOSITORY: ixiehao/ClipLocate
       EXPECTED_ARCH: ${{ matrix.arch }}
       DEVICE: ${{ matrix.device }}
     steps:

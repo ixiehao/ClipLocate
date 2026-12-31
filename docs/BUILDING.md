@@ -7,12 +7,12 @@ Video Locator uses Swift, SQLite and AVFoundation for its library, manual tags a
 Use an Apple Silicon or Intel Mac with Xcode 26.3 or later and the macOS SDK. The app targets macOS 14 or later. Build natively on the target architecture. Optional visual search requires Apple Silicon.
 
 ```sh
-git clone https://github.com/ixiehao/VideoLocator.git
-cd VideoLocator
+git clone https://github.com/ixiehao/ClipLocate.git
+cd ClipLocate
 sh build-app.sh
 ```
 
-The build creates and ad-hoc signs `dist/Video Locator.app`. Open that app to use the library, preview and manual tagging. Run `VIDELOCATOR_RELEASE_REPOSITORY=ixiehao/VideoLocator sh build-app.sh` to configure the official GitHub update source.
+The build creates and ad-hoc signs `dist/Video Locator.app`. Open that app to use the library, preview and manual tagging. Run `VIDELOCATOR_RELEASE_REPOSITORY=ixiehao/ClipLocate sh build-app.sh` to configure the official GitHub update source.
 
 The buildable source is on the default branch. The `v0.3.95` tag predates source publication and contains the release README. The original installer is the DMG attached to that release.
 

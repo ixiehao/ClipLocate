@@ -1,6 +1,6 @@
 # Video Locator 维护文档
 
-- [产品和使用说明](../README.md) · [公开仓库首页稿](distribution/README.md) · [问题反馈](https://github.com/ixiehao/VideoLocator/issues)
+- [产品和使用说明](../README.md) · [公开仓库首页稿](distribution/README.md) · [问题反馈](https://github.com/ixiehao/ClipLocate/issues)
 - [构建、测试与第三方组件](BUILDING.md) · [官网源码与预览](WEBSITE.md) · [GitHub 远端与发布对接说明](GITHUB-REMOTE.md)
 - [SQLite 索引、可选组件与跨系统约定](../Index/README.md) · [画面检索评测](../tools/visual-evaluation/画面检索评测.md)
 
@@ -12,7 +12,7 @@
 
 ## 打包与发布
 
-1. 在 `build-app.sh` 中递增版本与构建号。正式构建运行 `VIDELOCATOR_RELEASE_REPOSITORY=ixiehao/VideoLocator sh build-app.sh`。应用的「帮助 → 检查更新…」读取该仓库的公开 Releases。
+1. 在 `build-app.sh` 中递增版本与构建号。正式构建运行 `VIDELOCATOR_RELEASE_REPOSITORY=ixiehao/ClipLocate sh build-app.sh`。应用的「帮助 → 检查更新…」读取该仓库的公开 Releases。
 2. 运行 `sh package-trial.sh` 生成当前架构的 DMG 及 `.sha256`。正式发布使用 [双架构 CI](../.github/workflows/macos.yml) 验证和分别打包 Apple Silicon 与 Intel。打包工具按 [README](i18n/README.zh-CN.md#构建安装包) 配置。
 3. 挂载成品，核对 Finder 安装布局、签名、架构、最低系统及应用启动。检查最终镜像中的文件与二进制，确认未包含开发路径、真实素材、索引、测试缓存或凭据。对应 UUID 的 dSYM 随维护记录单独归档。
 4. 用相同版本的 `v<版本>` tag 发布安装包和校验文件。同步本仓库七种 README、[变更记录](../CHANGELOG.md) 与三语官网。发布后以匿名方式检查 `releases/latest`、下载安装包及校验文件并复核 SHA-256。已发布版本需要修改时发布新版本。

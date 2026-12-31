@@ -2,12 +2,12 @@ import AppKit
 import SwiftUI
 
 enum LibraryAboutLinks {
-    static let source = URL(string: "https://github.com/ixiehao/VideoLocator")!
+    static let source = URL(string: "https://github.com/ixiehao/ClipLocate")!
     static let feedback = source.appendingPathComponent("issues/new/choose")
     static let developer = URL(string: "https://github.com/ixiehao")!
 
     static func website(for language: LibraryLanguage) -> URL {
-        let home = URL(string: "https://ixiehao.github.io/VideoLocator/")!
+        let home = URL(string: "https://ixiehao.github.io/ClipLocate/")!
         return switch language {
         case .simplified: home.appendingPathComponent("zh", isDirectory: true)
         case .japanese: home.appendingPathComponent("ja", isDirectory: true)

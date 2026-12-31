@@ -24,7 +24,8 @@ struct LibraryReleaseSource {
         guard let repository,
               repository.range(of: #"^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$"#, options: .regularExpression) != nil,
               !repository.hasSuffix("/."), !repository.hasSuffix("/..") else { return nil }
-        self.repository = repository
+        self.repository = repository.caseInsensitiveCompare("ixiehao/VideoLocator") == .orderedSame
+            ? "ixiehao/ClipLocate" : repository
     }
 
     var site: URL { URL(string: "https://github.com/\(repository)")! }
@@ -37,10 +38,16 @@ struct LibraryReleaseSource {
               address.user == nil, address.password == nil, address.query == nil, address.fragment == nil else { return nil }
         let components = url.pathComponents
         guard components.count == 6,
-              components[1...2].joined(separator: "/").caseInsensitiveCompare(repository) == .orderedSame,
+              matchesRepository(components[1...2].joined(separator: "/")),
               components[3] == "releases", components[4] == "tag",
               let version = LibraryReleaseVersion(components[5]) else { return nil }
         return (components[5], version)
+    }
+
+    private func matchesRepository(_ candidate: String) -> Bool {
+        if candidate.caseInsensitiveCompare(repository) == .orderedSame { return true }
+        return repository.caseInsensitiveCompare("ixiehao/ClipLocate") == .orderedSame &&
+            candidate.caseInsensitiveCompare("ixiehao/VideoLocator") == .orderedSame
     }
 }
 

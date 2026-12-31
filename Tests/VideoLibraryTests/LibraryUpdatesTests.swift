@@ -16,6 +16,16 @@ final class LibraryUpdatesTests: XCTestCase {
         XCTAssertNil(LibraryReleaseSource("fixture/.."))
     }
 
+    func testRenamedOfficialRepositoryAcceptsBothReleasePaths() throws {
+        let source = try XCTUnwrap(LibraryReleaseSource("ixiehao/VideoLocator"))
+        XCTAssertEqual(source.repository, "ixiehao/ClipLocate")
+        for repository in ["ClipLocate", "VideoLocator"] {
+            let url = try XCTUnwrap(URL(string: "https://github.com/ixiehao/\(repository)/releases/tag/v0.4.2"))
+            XCTAssertEqual(source.release(at: url)?.0, "v0.4.2")
+        }
+        XCTAssertNil(source.release(at: URL(string: "https://github.com/other/VideoLocator/releases/tag/v0.4.2")!))
+    }
+
     @MainActor
     func testTrialAndOfficialUpdateStates() async throws {
         let config = URLSessionConfiguration.ephemeral

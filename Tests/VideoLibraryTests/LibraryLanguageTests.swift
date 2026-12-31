@@ -26,13 +26,13 @@ final class LibraryLanguageTests: XCTestCase {
     }
 
     func testAboutUsesOfficialWebsiteLocalesAndSupportLinks() {
-        let home = "https://ixiehao.github.io/VideoLocator/"
+        let home = "https://ixiehao.github.io/ClipLocate/"
         XCTAssertEqual(LibraryAboutLinks.website(for: .english).absoluteString, home)
         XCTAssertEqual(LibraryAboutLinks.website(for: .simplified).absoluteString, home + "zh/")
         XCTAssertEqual(LibraryAboutLinks.website(for: .traditional).absoluteString, home)
         XCTAssertEqual(LibraryAboutLinks.website(for: .japanese).absoluteString, home + "ja/")
-        XCTAssertEqual(LibraryAboutLinks.source.absoluteString, "https://github.com/ixiehao/VideoLocator")
-        XCTAssertEqual(LibraryAboutLinks.feedback.absoluteString, "https://github.com/ixiehao/VideoLocator/issues/new/choose")
+        XCTAssertEqual(LibraryAboutLinks.source.absoluteString, "https://github.com/ixiehao/ClipLocate")
+        XCTAssertEqual(LibraryAboutLinks.feedback.absoluteString, "https://github.com/ixiehao/ClipLocate/issues/new/choose")
         XCTAssertEqual(LibraryAboutLinks.developer.absoluteString, "https://github.com/ixiehao")
     }
 
