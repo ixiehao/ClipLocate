@@ -5,5 +5,6 @@
   "hostSourceState": "verified source commit for 0.4.4 Build 107",
   "hostSourceManifestSHA256": "846ab67c490ddc5fe52278fde9c8432c561b868e33f2b5950ba88ac9f866bd09",
   "verifiedAt": "2027-01-01",
-  "regression": "双架构实际 DMG 构建及验包通过；ARM 原生与 Intel Rosetta 各 94 项 Swift 回归通过，Python 含已安装推理库 100 项通过；16 个格式样本与 0.4.3 的四组预览路径及定位结果完全一致；六条中英文 SigLIP 2 查询结果与旧版完全一致；双架构实际界面胶片范围、逐帧、放大共享位置及标记双索引持久化验证通过。ARM 单次标签跳转偏差，旧版和候选各三次隔离重启复验均精确；实体 Intel 和旧版 macOS 未实测。"
+  "regression": "双架构实际 DMG 构建及验包通过；ARM 原生与 Intel Rosetta 各 94 项 Swift 回归通过，Python 含已安装推理库 100 项通过；16 个格式样本与 0.4.3 的四组预览路径及定位结果完全一致；六条中英文 SigLIP 2 查询结果与旧版完全一致；双架构实际界面胶片范围、逐帧、放大共享位置及标记双索引持久化验证通过。ARM 单次标签跳转偏差，旧版和候选各三次隔离重启复验均精确；实体 Intel 和旧版 macOS 未实测。",
+  "updateChannel": "native"
 }
