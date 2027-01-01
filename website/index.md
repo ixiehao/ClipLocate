@@ -33,8 +33,9 @@ On Apple Silicon, optional visual search recognizes content in indexed frames. W
 ## Download
 
 - [Download for Mac](https://github.com/ixiehao/ClipLocate/releases/latest)
-- Apple Silicon and Intel · macOS 14 or later
-- Choose the DMG for your Mac on the release page and drag the app to Applications. The app is ad-hoc signed and has not been notarized by Apple.
+- Version 0.4.4 · Apple Silicon and Intel · macOS 14 or later
+- [Apple Silicon DMG](https://github.com/ixiehao/ClipLocate/releases/download/v0.4.4/ClipLocate-0.4.4-Mac-AppleSilicon.dmg) · [Intel DMG](https://github.com/ixiehao/ClipLocate/releases/download/v0.4.4/ClipLocate-0.4.4-Mac-Intel.dmg)
+- Choose the DMG for your Mac and drag the app to Applications. The app is signed with Developer ID and notarized by Apple.
 
 ## Related
 

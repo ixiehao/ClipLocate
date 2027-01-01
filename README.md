@@ -16,7 +16,7 @@ Want to see the highlights from a whole folder at a glance? [ClipArray](https://
 
 ## Install
 
-Choose the **Apple Silicon** or **Intel** DMG from [GitHub Releases](https://github.com/ixiehao/ClipLocate/releases/latest). Both builds require macOS 14 or later. Open it and drag ClipLocate to Applications. The release page includes a SHA-256 checksum. The app is ad-hoc signed and has not been notarized by Apple.
+Choose the **Apple Silicon** or **Intel** DMG from [GitHub Releases](https://github.com/ixiehao/ClipLocate/releases/latest). Both builds require macOS 14 or later. Open it and drag ClipLocate to Applications. The release page includes a SHA-256 checksum. The app is signed with Developer ID and notarized by Apple.
 
 Libraries, system-supported previews, and manual tags work right away. The **Language** menu offers English, 简体中文, 繁體中文, and 日本語. To check for a new release, choose **Help → Check for Updates…**.
 
@@ -25,12 +25,12 @@ Choose **ClipLocate → About ClipLocate** to copy the installed version, find o
 ## Browse and mark footage
 
 1. Choose **Add Folder**. Subfolders are included, and the list fills in as the library is scanned.
-2. Select a video and use the timeline, filmstrip, or **Quick Browse** thumbnails to find a frame. Apply an existing label or type a new one in **Manual Marking**.
+2. Select a video and use the timeline, filmstrip, or marked thumbnails to find a frame. Apply an existing label or type a new one in **Manual Marking**.
 3. Search by filename or tag. Click a tagged result to jump back to the marked frame. In **Tag Library**, you can manage labels or transfer tag names between libraries via import and export.
 
 The filmstrip shows the full video or a 10- or 30-second window, with your labels as markers. Click a thumbnail or marker to seek, and filter markers by label. The compact and enlarged previews share the same playback position.
 
-Scroll over the preview image with a mouse or trackpad to move through the video. Hold Option to move in smaller increments. This works in the library preview and the enlarged player. Scrolling over the **Quick Browse** or marked thumbnails still moves the thumbnail strip.
+Scroll over the preview image with a mouse or trackpad to move through the video. Hold Option to move in smaller increments. This works in the library preview and the enlarged player. Scrolling over the filmstrip seeks through the video; scrolling over marked thumbnails moves the thumbnail strip.
 
 The list and grid sort by name by default. You can also sort by modification date, size, or folder.
 

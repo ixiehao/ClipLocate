@@ -33,8 +33,9 @@ Appleシリコン搭載Macで場面検索を有効にし、インデックスを
 ## ダウンロード
 
 - [Mac版をダウンロード](https://github.com/ixiehao/ClipLocate/releases/latest)
-- Appleシリコン・Intel搭載Mac · macOS 14以降
-- リリースページでお使いのMacに合ったDMGを選び、アプリを「アプリケーション」にドラッグしてください。アプリはアドホック署名済みで、Appleの公証は受けていません。
+- バージョン0.4.4 · Appleシリコン・Intel搭載Mac · macOS 14以降
+- [Appleシリコン版DMG](https://github.com/ixiehao/ClipLocate/releases/download/v0.4.4/ClipLocate-0.4.4-Mac-AppleSilicon.dmg) · [Intel版DMG](https://github.com/ixiehao/ClipLocate/releases/download/v0.4.4/ClipLocate-0.4.4-Mac-Intel.dmg)
+- お使いのMacに合ったDMGを選び、アプリを「アプリケーション」にドラッグしてください。アプリはDeveloper IDで署名され、Appleの公証を受けています。
 
 ## 関連アプリ
 
