@@ -1,8 +1,5 @@
 import AppKit
 import SwiftUI
-#if NFP_LIBMPV_COMPATIBILITY
-import NextFramePlayerKit
-#endif
 
 enum LibraryAboutLinks {
     static let source = URL(string: "https://github.com/ixiehao/ClipLocate")!
@@ -121,9 +118,6 @@ private struct LibraryAboutLicensesView: View {
                 license("NextFramePlayerKit", label: "MIT", resource: "NextFramePlayerKit-LICENSE.txt")
                 license("MediaPlayback", label: "MIT", resource: "MediaPlayback-LICENSE.txt")
                 license("Tabler Icons", label: "MIT", resource: "Tabler/LICENSE.txt")
-                #if NFP_LIBMPV_COMPATIBILITY
-                CompatibilityLicenseNotice(language: PlayerText.systemLanguage(preferences: [language.rawValue]))
-                #endif
                 license("SigLIP 2", label: language.text("组件许可声明"), resource: "SemanticModel/NOTICE.md")
                 license("Qwen3-VL / MLX", label: language.text("组件许可声明"), resource: "ActionModel/NOTICE.md")
                 Text(language.text("选装模型和推理库的许可随各自组件提供。"))

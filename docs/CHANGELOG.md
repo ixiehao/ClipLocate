@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.4 — 2027-01-01
+
+### English
+
+- Use the lightweight native preview Kit with the improved filmstrip, precise pointer seeking, and shared playback position.
+- Retain the existing FFmpeg still-frame fallback, visual search and saved library marks.
+
+### 简体中文
+
+- 使用保留新版胶片采样、精确指针定位与共享播放位置的轻量原生 Kit。
+- 保留原有 FFmpeg 静帧回退、画面检索及素材库标记。
+
 ## 0.4.2
 
 ### English
