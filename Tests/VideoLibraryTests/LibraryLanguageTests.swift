@@ -17,12 +17,12 @@ final class LibraryLanguageTests: XCTestCase {
     }
 
     func testAboutVersionCopiesOnlyTheProductVersionAndDistinctBuild() {
-        XCTAssertEqual(LibraryAppMetadata.versionClipboardText(name: "Video Locator", version: "0.3.95", build: "98"),
-                       "Video Locator 0.3.95 (98)")
-        XCTAssertEqual(LibraryAppMetadata.versionClipboardText(name: "Video Locator", version: "0.3.95", build: "0.3.95"),
-                       "Video Locator 0.3.95")
-        XCTAssertEqual(LibraryAppMetadata.versionClipboardText(name: "Video Locator", version: "0.3.95", build: nil),
-                       "Video Locator 0.3.95")
+        XCTAssertEqual(LibraryAppMetadata.versionClipboardText(name: "ClipLocate", version: "0.3.95", build: "98"),
+                       "ClipLocate 0.3.95 (98)")
+        XCTAssertEqual(LibraryAppMetadata.versionClipboardText(name: "ClipLocate", version: "0.3.95", build: "0.3.95"),
+                       "ClipLocate 0.3.95")
+        XCTAssertEqual(LibraryAppMetadata.versionClipboardText(name: "ClipLocate", version: "0.3.95", build: nil),
+                       "ClipLocate 0.3.95")
     }
 
     func testAboutUsesOfficialWebsiteLocalesAndSupportLinks() {

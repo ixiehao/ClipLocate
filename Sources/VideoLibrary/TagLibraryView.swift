@@ -414,7 +414,7 @@ struct TagLibraryView: View {
         panel.canChooseDirectories=false
         panel.allowsMultipleSelection=false
         panel.prompt=VL("导入")
-        panel.message=VL("选择 Video Locator 导出的标签 JSON。已有标签会保留并跳过。")
+        panel.message=VL("选择 ClipLocate 导出的标签 JSON。已有标签会保留并跳过。")
         guard panel.runModal() == .OK, let url=panel.url else { return }
         store.importTags(from:url,to:source)
     }

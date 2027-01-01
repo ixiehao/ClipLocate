@@ -1,8 +1,8 @@
 {
-  "kitVersion": "0.3.0",
-  "kitCommit": "02d21d35ad30b232ad9f635de3ba6a5cdeaa71f9",
-  "hostCommit": "e4699ded09d092210d8b95008cb60b42fb16060f",
+  "kitVersion": "0.3.1",
+  "kitCommit": "1951fbce7e7502d63e89b4f0ef4404fec0188a58",
+  "hostCommit": "76e7c81a12b10ab9ac18f24843f05eeb60cb63e0",
   "verifiedAt": "2026-12-31",
-  "regression": "前序 G1 定向入口验收通过；本轮统一 Kit、macOS 13 兼容运行时实测与冻结源码 release 构建成功；签名公证结果见正式发行归档。",
-  "kitTag": "Kit-v0.3.0"
+  "regression": "ARM 与 Intel 候选均成功编译；Intel Rosetta 真实业务入口定向验收通过；LGPL 许可和源码声明已补齐；实体 Intel 13/14 尚未验收。",
+  "kitTag": "Kit-v0.3.1"
 }

@@ -215,8 +215,8 @@ a, summary, .frame-choice { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 410px) {
   .wrap { width: calc(100% - 30px); }
-  .brand { font-size: 1rem; gap: 5px; }
-  .brand img { width: 30px; height: 30px; }
+  .brand { min-width: 0; font-size: 1rem; gap: 5px; white-space: normal; line-height: 1.15; }
+  .brand img { width: 30px; height: 30px; flex-shrink: 0; }
   .language-nav a { padding-inline: 6px; font-size: .8125rem; }
   .hero-title { font-size: clamp(2.7rem, 12vw, 3.2rem); }
   :lang(zh-Hans) .hero-title, :lang(ja) .hero-title { font-size: clamp(2rem, 8.3vw, 2.65rem); }

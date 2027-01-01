@@ -155,7 +155,7 @@ def portable_identity(root):
     check_catalog_file(index)
     with closing(sqlite3.connect(f"{index.as_uri()}?mode=ro", uri=True)) as side:
         if side.execute("PRAGMA application_id").fetchone()[0] != portable_index.APPLICATION_ID:
-            raise ValueError("素材库中的同名文件不是 Video Locator 索引")
+            raise ValueError("素材库中的同名文件不是 ClipLocate 索引")
         if side.execute("PRAGMA user_version").fetchone()[0] != 1:
             raise ValueError("不支持的素材库索引版本")
         if not side.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='library_identity'").fetchone():

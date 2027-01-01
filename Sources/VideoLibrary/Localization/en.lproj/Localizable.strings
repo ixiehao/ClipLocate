@@ -1,4 +1,4 @@
-/* Video Locator interface and status strings. */
+/* ClipLocate interface and status strings. */
 "正在读取视频 {1}/{2} · 当前文件 {3}%" = "Reading video {1}/{2} · Current file {3}%";
 "版本 {1}" = "Version {1}";
 "版本 {1}（构建 {2}）" = "Version {1} (Build {2})";
@@ -147,7 +147,7 @@
 "可附 profile.json 自定义 name 和 minimum_cosine（0–1）；未填写时使用文件夹名称和默认阈值。请仅导入信任来源的模型。" = "Optionally set name and minimum_cosine (0–1) in profile.json. The folder name and default threshold are used otherwise. Import models from trusted sources.";
 "各素材库文件夹 / " = "Library folder / ";
 "各素材库文件夹 / {1}" = "Each library folder / {1}";
-"同名文件不是 Video Locator 备份索引。" = "This file is not a Video Locator index backup.";
+"同名文件不是 ClipLocate 备份索引。" = "This file is not a ClipLocate index backup.";
 "后入姿势" = "Rear-Entry Position";
 "后退一帧" = "Previous Frame";
 "启用或关闭此模型" = "Enable or disable this model";
@@ -577,7 +577,7 @@
 "设为封面" = "Set Cover";
 "设为精品" = "Add to Favorites";
 "设置…" = "Settings…";
-"在「帮助 → 检查更新…」查看发布信息，在「关于 Video Locator」查看当前版本。" = "Choose Help → Check for Updates… for release information, or About Video Locator for the installed version.";
+"在「帮助 → 检查更新…」查看发布信息，在「关于 ClipLocate」查看当前版本。" = "Choose Help → Check for Updates… for release information, or About ClipLocate for the installed version.";
 "试试切换素材文件夹或调整筛选条件。" = "Try switching libraries or changing the filters.";
 "试试文件名、扩展名或文件夹名称。" = "Try a filename, file extension or folder name.";
 "试试更短的物体或场景描述，例如「雪山」或「海边日落」。" = "Try a shorter object or scene description, such as “snowy mountains” or “beach sunset.”";
@@ -625,7 +625,7 @@
 "这部影片还有未保存的标记。请保存标记后重试。" = "This video has unsaved marks. Save them and try again.";
 "退出 {1}" = "Quit {1}";
 "选中视频后，可在右侧胶片预览中悬停查看画面，点击白线所在位置跳转；点击「放大观看」可使用更大的播放器。" = "Select a video and hover over the filmstrip to preview frames. Click at the white line to seek there. Choose Enlarge to open a larger player.";
-"选择 Video Locator 导出的标签 JSON。已有标签会保留并跳过。" = "Select a Video Locator tag JSON file. Existing tags are retained.";
+"选择 ClipLocate 导出的标签 JSON。已有标签会保留并跳过。" = "Select a ClipLocate tag JSON file. Existing tags are retained.";
 "选择一个本机文件夹存放索引。" = "Select a local folder for the index.";
 "选择一个视频查看预览。" = "Select a video to preview it.";
 "选择删除 {1} 的标记" = "Choose which mark to delete at {1}";

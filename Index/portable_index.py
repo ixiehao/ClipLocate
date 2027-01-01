@@ -69,7 +69,7 @@ def open_portable(directory):
             empty = created and current == 0 and not connection.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' LIMIT 1").fetchone()
             if not empty:
-                raise ValueError(f"同名文件不是 Video Locator 索引：{path}")
+                raise ValueError(f"同名文件不是 ClipLocate 索引：{path}")
         if current != 0 and connection.execute("PRAGMA user_version").fetchone()[0] != 1:
             raise ValueError(f"不支持的索引版本：{path}")
         installed = {row[0] for row in connection.execute('SELECT name FROM sqlite_master')}

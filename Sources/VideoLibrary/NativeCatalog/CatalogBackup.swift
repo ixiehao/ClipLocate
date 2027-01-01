@@ -24,7 +24,7 @@ extension NativeCatalog {
     private func validateBackup(_ db: CatalogDatabase, schema: String = "main") throws {
         guard try db.rows("PRAGMA \(schema).application_id").first?.integer("application_id") == 0x564C4F43,
               try db.rows("PRAGMA \(schema).user_version").first?.integer("user_version") == 1 else {
-            throw CatalogError(text: "同名文件不是 Video Locator 备份索引。")
+            throw CatalogError(text: "同名文件不是 ClipLocate 备份索引。")
         }
     }
 

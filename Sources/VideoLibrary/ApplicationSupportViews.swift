@@ -90,7 +90,7 @@ extension FocusedValues {
 
 enum LibraryAppMetadata {
     static var name: String {
-        string("CFBundleDisplayName") ?? string("CFBundleName") ?? "Video Locator"
+        string("CFBundleDisplayName") ?? string("CFBundleName") ?? "ClipLocate"
     }
 
     static var helpTitle: String { VL("\(name) 帮助") }
@@ -163,7 +163,7 @@ struct LibraryHelpView: View {
                 }
 
                 topic(VL("版本与更新")) {
-                    Text(VL("在「帮助 → 检查更新…」查看发布信息，在「关于 Video Locator」查看当前版本。"))
+                    Text(VL("在「帮助 → 检查更新…」查看发布信息，在「关于 ClipLocate」查看当前版本。"))
                     Text(VL("在「帮助」中检查更新和依赖，在「语言」中切换界面语言。"))
                 }
 

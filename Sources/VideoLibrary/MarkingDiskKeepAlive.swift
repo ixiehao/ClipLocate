@@ -65,7 +65,7 @@ final class MarkingDiskKeepAlive {
             IOPMAssertionRelease(diskAssertion)
             diskAssertion = 0
         }
-        IOPMAssertionCreateWithDescription("PreventDiskIdle" as CFString, "Video Locator external marking" as CFString,
+        IOPMAssertionCreateWithDescription("PreventDiskIdle" as CFString, "ClipLocate external marking" as CFString,
                                            nil, nil, nil, lifetime, "TimeoutActionRelease" as CFString, &diskAssertion)
     }
 

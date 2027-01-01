@@ -11,16 +11,30 @@ if [ -n "${VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH:-}" ]; then
     app_version=0.4.3-dev
 fi
 
+arch="${CLIPLOCATE_ARCH:-}"
+if [ -n "$arch" ]; then
+    case "$arch" in
+        arm64|x86_64) ;;
+        *) printf '%s\n' 'CLIPLOCATE_ARCH must be arm64 or x86_64.' >&2; exit 2 ;;
+    esac
+fi
 build="$PWD/.build"
-export CLANG_MODULE_CACHE_PATH="$build/ModuleCache"
+export CLANG_MODULE_CACHE_PATH="${CLANG_MODULE_CACHE_PATH:-$build/ModuleCache}"
 mkdir -p "$build/cache" "$build/config" "$build/security"
-swift build --configuration release --disable-sandbox -Xswiftc -DVIDEOCATOR_PACKAGED \
-    --cache-path "$build/cache" \
-    --config-path "$build/config" --security-path "$build/security"
+if [ -n "$arch" ]; then
+    swift build --configuration release --disable-sandbox -Xswiftc -DVIDEOCATOR_PACKAGED \
+        --cache-path "$build/cache" \
+        --config-path "$build/config" --security-path "$build/security" \
+        --arch "$arch"
+else
+    swift build --configuration release --disable-sandbox -Xswiftc -DVIDEOCATOR_PACKAGED \
+        --cache-path "$build/cache" \
+        --config-path "$build/config" --security-path "$build/security"
+fi
 
-destination="$PWD/dist/Video Locator.app"
-mkdir -p "$PWD/dist"
-stage=$(mktemp -d "$PWD/dist/.app-build.XXXXXX")
+destination="${CLIPLOCATE_APP_PATH:-$PWD/dist/ClipLocate.app}"
+mkdir -p "$(dirname "$destination")"
+stage=$(mktemp -d "$(dirname "$destination")/.app-build.XXXXXX")
 trap 'rm -rf "$stage"' EXIT HUP INT TERM
 app="$stage/${destination##*/}"
 minimum_os=14.0
@@ -74,8 +88,8 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <dict>
     <key>CFBundleExecutable</key><string>VideoLibrary</string>
     <key>CFBundleIdentifier</key><string>local.videolibrary.prototype</string>
-    <key>CFBundleName</key><string>Video Locator</string>
-    <key>CFBundleDisplayName</key><string>Video Locator</string>
+    <key>CFBundleName</key><string>ClipLocate</string>
+    <key>CFBundleDisplayName</key><string>ClipLocate</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hans</string><string>zh-Hant</string><string>ja</string></array>
     <key>CFBundlePackageType</key><string>APPL</string>
@@ -96,12 +110,20 @@ cat > "$app/Contents/Info.plist" <<PLIST
 PLIST
 strip -S "$app/Contents/MacOS/VideoLibrary"
 strip -S "$app/Contents/MacOS/VisualWorker"
-codesign --force --sign - "$app/Contents/MacOS/VisualWorker"
+if [ -n "${DEVELOPER_ID_APPLICATION:-}" ]; then
+    codesign --force --sign "$DEVELOPER_ID_APPLICATION" --options runtime --timestamp "$app/Contents/MacOS/VisualWorker"
+else
+    codesign --force --sign - "$app/Contents/MacOS/VisualWorker"
+fi
 if [ "${NFP_ENABLE_LIBMPV:-0}" = 1 ]; then
     [ -n "${NFP_COMPATIBILITY_ARCHIVE:-}" ] || exit 2
     python3 "$kit_source/Scripts/stage-compatibility-runtime.py" "$NFP_COMPATIBILITY_ARCHIVE" "$app"
 fi
-codesign --force --sign - "$app"
+if [ -n "${DEVELOPER_ID_APPLICATION:-}" ]; then
+    codesign --force --sign "$DEVELOPER_ID_APPLICATION" --options runtime --timestamp "$app"
+else
+    codesign --force --sign - "$app"
+fi
 codesign --verify --deep --strict "$app"
 if [ -e "$destination" ]; then mv "$destination" "$stage/previous.app"; fi
 if ! mv "$app" "$destination"; then

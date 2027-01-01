@@ -89,19 +89,19 @@ jobs:
       - name: Build and verify DMG
         run: |
           sh build-app.sh
-          app="dist/Video Locator.app/Contents"
+          app="dist/ClipLocate.app/Contents"
           printf '%s\n' "\"$RUNNER_TEMP/videolocator-fixtures/sample.mp4\"" |
             "$app/MacOS/VisualWorker" --embedding-frames |
             python -c 'import json, sys; clip=json.load(sys.stdin); assert clip["duration"] >= 20 and clip["frames"], clip'
           sh package-trial.sh
           version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Info.plist")
           cd dist
-          shasum -a 256 -c "VideoLocator-$version-Mac-$DEVICE.dmg.sha256"
+          shasum -a 256 -c "ClipLocate-$version-Mac-$DEVICE.dmg.sha256"
       - name: Save verified release files
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: VideoLocator-Mac-${{ matrix.device }}
+          name: ClipLocate-Mac-${{ matrix.device }}
           path: |
             dist/*-Mac-${{ matrix.device }}.dmg
             dist/*-Mac-${{ matrix.device }}.dmg.sha256

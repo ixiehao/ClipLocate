@@ -12,7 +12,7 @@ if [ "$#" -gt 1 ]; then
     printf '%s\n' 'Usage: sh tools/check-app.sh [APP_PATH]' >&2
     exit 2
 fi
-app=${1:-dist/Video Locator.app}
+app=${1:-dist/ClipLocate.app}
 contents="$app/Contents"
 plist="$contents/Info.plist"
 

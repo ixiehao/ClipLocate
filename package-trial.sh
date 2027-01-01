@@ -1,7 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-app="$PWD/dist/Video Locator.app"
+app="${CLIPLOCATE_APP_PATH:-$PWD/dist/ClipLocate.app}"
+output_dir="${CLIPLOCATE_OUTPUT_DIR:-$PWD/dist}"
+mkdir -p "$output_dir"
 sh tools/check-app.sh "$app"
 python="${PACKAGING_PYTHON:-$PWD/.build/dmg-tools/bin/python3}"
 if ! "$python" -c 'import dmgbuild, ds_store, mac_alias' 2>/dev/null; then
@@ -18,7 +20,8 @@ case "$arch" in
     'arm64 x86_64'|'x86_64 arm64') device=Universal ;;
     *) printf '%s\n' "不支持的应用架构 $arch" >&2; exit 1 ;;
 esac
-name="VideoLocator-$version-Mac-$device.dmg"
+artifact_product=$(printf '%s' "$product" | tr -d ' ')
+name="$artifact_product-$version-Mac-$device.dmg"
 stage=$(mktemp -d /tmp/video-search-dmg.XXXXXX)
 mount="$stage/mounted"
 mounted=false
@@ -32,11 +35,15 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' HUP TERM
-CLANG_MODULE_CACHE_PATH="$PWD/.build/ModuleCache" \
+CLANG_MODULE_CACHE_PATH="${CLANG_MODULE_CACHE_PATH:-$PWD/.build/ModuleCache}" \
     /usr/bin/swift Resources/Installer/background.swift "$stage/background.png" "$minimum" "$product"
 DITTONORSRC=1 "$python" -B -m dmgbuild -s Resources/Installer/layout.py -D app="$app" \
     -D background="$stage/background.png" "$product $version" "$stage/$name"
 hdiutil verify -quiet "$stage/$name"
+if [ -n "${DEVELOPER_ID_APPLICATION:-}" ]; then
+    codesign --force --sign "$DEVELOPER_ID_APPLICATION" --timestamp "$stage/$name"
+    codesign --verify --strict "$stage/$name"
+fi
 mkdir "$mount"
 hdiutil attach -quiet -readonly -nobrowse -noautoopen -mountpoint "$mount" "$stage/$name"
 mounted=true
@@ -45,5 +52,5 @@ codesign --verify --deep --strict "$mount/${app##*/}"
 hdiutil detach -quiet "$mount"
 mounted=false
 (cd "$stage" && shasum -a 256 "$name" > "$name.sha256")
-mv -f "$stage/$name" "$stage/$name.sha256" dist/
-printf '%s\n' "$PWD/dist/$name"
+mv -f "$stage/$name" "$stage/$name.sha256" "$output_dir/"
+printf '%s\n' "$output_dir/$name"

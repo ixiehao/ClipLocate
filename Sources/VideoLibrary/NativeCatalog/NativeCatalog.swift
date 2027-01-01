@@ -370,7 +370,7 @@ final class NativeCatalog: @unchecked Sendable {
         return try db.transaction(write: false) {
             guard try db.rows("PRAGMA application_id").first?.integer("application_id") == 0x564C4F43,
                   try db.rows("PRAGMA user_version").first?.integer("user_version") == 1 else {
-                throw CatalogError(text: "同名文件不是 Video Locator 备份索引。")
+                throw CatalogError(text: "同名文件不是 ClipLocate 备份索引。")
             }
             let identities = try db.rows("SELECT library_id FROM library_identity")
             guard identities.count == 1, let id = identities.first?.string("library_id"), UUID(uuidString: id) != nil else {
