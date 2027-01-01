@@ -18,7 +18,7 @@ The buildable source is on the default branch. The `v0.3.95` tag predates source
 
 ### Preview player: NextFramePlayerKit
 
-Native previews run on [NextFramePlayerKit](https://github.com/ixiehao/ClipGlance), pinned to the public native-only commit `7c4e52a5ce680edf7212adeb319c461e124d9bcc` in `Package.swift` and `Package.resolved`. This is the last shared Kit commit before the libmpv integration and includes the improved filmstrip sampling, layout, and pointer-position seeking. The first build resolves the package from GitHub; no separate checkout is needed. The host lock records this untagged native snapshot and the scheduled check validates the exact pinned revision. The published-tag update reminder resumes when the host adopts a tagged Kit release.
+Native previews run on [NextFramePlayerKit](https://github.com/ixiehao/ClipGlance), pinned to the public native-only commit `7c4e52a5ce680edf7212adeb319c461e124d9bcc` in `Package.swift` and `Package.resolved`. This is the last shared Kit commit before the libmpv integration and includes the improved filmstrip sampling, layout, and pointer-position seeking. The first build resolves the package from GitHub; no separate checkout is needed. The host lock records this untagged snapshot on the `native` update channel. The scheduled check validates the exact pinned revision and compares it with the approved native baseline. A tagged native release is only offered as an upgrade when it contains the pinned snapshot in its source history.
 
 ```sh
 swift package resolve

@@ -12,15 +12,15 @@ jobs:
     permissions:
       contents: read
     outputs:
-      tagged: ${{ steps.identity.outputs.tagged }}
+      reminder: ${{ steps.identity.outputs.reminder }}
     steps:
       - uses: actions/checkout@v4
       - id: identity
         run: python3 tools/check-kit-lock.py >> "$GITHUB_OUTPUT"
   kit-update:
     needs: check-lock
-    if: needs.check-lock.outputs.tagged == 'true'
-    uses: ixiehao/NextFramePlayer/.github/workflows/check-host-kit.yml@main
+    if: needs.check-lock.outputs.reminder == 'true'
+    uses: ixiehao/ClipGlance/.github/workflows/check-host-kit.yml@main
     permissions:
       contents: read
       issues: write

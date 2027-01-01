@@ -16,7 +16,9 @@ if version == 'unversioned':
     if 'kitTag' in lock:
         raise SystemExit('An untagged native Kit snapshot must not declare a release tag.')
     print('tagged=false')
+    print('reminder=true' if lock.get('updateChannel') == 'native' else 'reminder=false')
 elif re.fullmatch(r'\d+\.\d+\.\d+', version) and lock.get('kitTag') == f'Kit-v{version}':
     print('tagged=true')
+    print('reminder=true')
 else:
     raise SystemExit('Invalid Kit release identity.')
