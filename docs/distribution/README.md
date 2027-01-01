@@ -2,9 +2,9 @@
 
 Find the moment you need in your local video library. Browse and tag frames manually, or search indexed footage by describing what you want to see. Click a result to jump to its timestamp.
 
-[Website](https://ixiehao.github.io/ClipLocate/) · [Download for Mac](https://github.com/ixiehao/ClipLocate/releases/latest) · [Report an issue](https://github.com/ixiehao/ClipLocate/issues) · [简体中文](docs/i18n/README.zh-CN.md)
+[Website](https://ixiehao.github.io/ClipLocate/) · [Download for Mac](https://github.com/ixiehao/ClipLocate/releases/latest) · [Report an issue](https://github.com/ixiehao/ClipLocate/issues) · [简体中文](https://github.com/ixiehao/ClipLocate/blob/main/docs/i18n/README.zh-CN.md)
 
-<img src="website/assets/library-en.webp" width="760" alt="Video Locator library with a video selected, a frame preview, and manual tags">
+<img src="https://raw.githubusercontent.com/ixiehao/ClipLocate/main/website/assets/library-en.webp" width="760" alt="Video Locator library with a video selected, a frame preview, and manual tags">
 
 ## Install
 
@@ -33,7 +33,7 @@ Optional visual search requires Apple Silicon.
 
 Matches depend on the model and sampled frames. Brief scenes may be missed, and similar scenes can appear in the results. Search is limited to footage indexed with the selected model.
 
-<img src="website/assets/visual-search-en.webp" width="760" alt="Search Frames results for snow-covered mountains, with a matching timestamp selected">
+<img src="https://raw.githubusercontent.com/ixiehao/ClipLocate/main/website/assets/visual-search-en.webp" width="760" alt="Search Frames results for snow-covered mountains, with a matching timestamp selected">
 
 ### Automatic tag suggestions
 
@@ -51,11 +51,11 @@ Video Locator has an experimental SigLIP 2 workflow that uses manually labeled e
 
 **Models & Runtimes** also accepts a compatible custom SigLIP 2 224 model with `image.onnx`, `text.onnx`, and `tokenizer.model`. After import, select the model and build its visual index. [Python for macOS](https://www.python.org/downloads/macos/) · [SigLIP 2 model card](https://huggingface.co/google/siglip2-base-patch16-224)
 
-<img src="website/assets/models-runtimes-en.webp" width="760" alt="Models and Runtimes showing Python status, the Visual Search switch, and model choices">
+<img src="https://raw.githubusercontent.com/ixiehao/ClipLocate/main/website/assets/models-runtimes-en.webp" width="760" alt="Models and Runtimes showing Python status, the Visual Search switch, and model choices">
 
 ## Build from source
 
-Clone the `main` branch to build the macOS app. See the [build, packaging and test guide](docs/BUILDING.md). The `v0.3.95` tag records the first binary release. The open-source application is available on [`main`](https://github.com/ixiehao/ClipLocate/tree/main).
+Clone the `main` branch to build the macOS app. See the [build, packaging and test guide](https://github.com/ixiehao/ClipLocate/blob/main/docs/BUILDING.md). The `v0.3.95` tag records the first binary release. The open-source application is available on [`main`](https://github.com/ixiehao/ClipLocate/tree/main).
 
 ## Where your data stays
 
@@ -67,4 +67,4 @@ Icons by Tabler Icons, licensed under MIT. [Tabler Icons](https://github.com/tab
 
 ## License
 
-Video Locator is free and open source under the [MIT License](LICENSE). Third-party components retain their own licenses. [Third-party components](docs/BUILDING.md#third-party-components)
+Video Locator is free and open source under the [MIT License](https://github.com/ixiehao/ClipLocate/blob/main/LICENSE). Third-party components retain their own licenses. [Third-party components](https://github.com/ixiehao/ClipLocate/blob/main/docs/BUILDING.md#third-party-components)
