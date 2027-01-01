@@ -693,6 +693,54 @@ final class ClipScrubTests: XCTestCase {
     }
 
     @MainActor
+    func testNativeAndCompatibleFormatMatrix() async throws {
+        guard let fixturePath = ProcessInfo.processInfo.environment["VL_FORMAT_MATRIX_FIXTURES"],
+              CompatiblePreview.isAvailable else {
+            throw XCTSkip("Supply the format matrix fixtures and install FFmpeg.")
+        }
+        let root = URL(fileURLWithPath: "/private/tmp/vl-format-matrix-" + UUID().uuidString, isDirectory: true)
+        let media = root.appendingPathComponent("media", isDirectory: true)
+        try FileManager.default.createDirectory(at: media, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let source = URL(fileURLWithPath: fixturePath, isDirectory: true)
+        let files = try FileManager.default.contentsOfDirectory(at: source, includingPropertiesForKeys: nil)
+        for file in files where !file.lastPathComponent.hasPrefix(".") {
+            try FileManager.default.copyItem(at: file, to: media.appendingPathComponent(file.lastPathComponent))
+        }
+        let supported = ["av1.mkv", "h264.m4v", "h264.mkv", "h264.mov", "h264.mp4", "hevc.mp4",
+                         "mjpeg.avi", "mpeg2.mpg", "mpeg4.avi", "prores.mov", "vp8.webm", "vp9.webm"]
+        let unsupported = ["flv.flv", "h264.mp4v", "h264.ts", "wmv.wmv"]
+        let catalog = Catalog(arguments: ["--test-control", root.appendingPathComponent("control").path])
+        _ = try catalog.native.execute(["scan", media.path], input: nil, progress: nil, cancelled: {})
+        let store = LibraryStore(catalog: catalog)
+        defer { store.previewVisible = false }
+        store.start()
+        try await waitFor { store.isReady && !store.busy && store.results.videos.count == supported.count }
+        XCTAssertEqual(Set(store.results.videos.map(\.relativePath)), Set(supported))
+        for name in unsupported {
+            print("FORMAT_MATRIX \(name) excluded-by-catalog")
+        }
+        for name in supported {
+            let video = try XCTUnwrap(store.results.videos.first { $0.relativePath == name })
+            store.selectVideo(video)
+            try await waitFor { store.canBrowseFrames && (store.duration ?? 0) >= 2 }
+            store.seekPreview(1.25, allowApproximate: false)
+            try await waitFor { !store.seekingPreview && !store.isScrubbing }
+            XCTAssertFalse(store.previewSeekFailed, name)
+            if let player = store.player {
+                XCTAssertEqual(player.currentTime().seconds, 1.25, accuracy: 0.001, name)
+                print("FORMAT_MATRIX \(name) native \(player.currentTime().seconds)")
+            } else {
+                let exact = await CompatiblePreview.timelineFrame(for: video.url, at: 1.25, duration: store.duration)
+                XCTAssertEqual(try XCTUnwrap(store.stillPreview?.tiffRepresentation, name),
+                               try XCTUnwrap(exact?.tiffRepresentation, name), name)
+                print("FORMAT_MATRIX \(name) compatible-still 1.25")
+            }
+            XCTAssertNil(store.previewError, name)
+        }
+    }
+
+    @MainActor
     private func waitFor(_ condition: () -> Bool, file: StaticString = #filePath, line: UInt = #line) async throws {
         let clock = ContinuousClock()
         let deadline = clock.now.advanced(by: .seconds(6))

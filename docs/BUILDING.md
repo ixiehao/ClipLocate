@@ -12,13 +12,13 @@ cd ClipLocate
 sh build-app.sh
 ```
 
-The build creates and ad-hoc signs `dist/Video Locator.app`. Open that app to use the library, preview and manual tagging. Run `VIDELOCATOR_RELEASE_REPOSITORY=ixiehao/ClipLocate sh build-app.sh` to configure the official GitHub update source.
+The build creates and ad-hoc signs `dist/ClipLocate.app`. Open that app to use the library, preview and manual tagging. Run `VIDELOCATOR_RELEASE_REPOSITORY=ixiehao/ClipLocate sh build-app.sh` to configure the official GitHub update source.
 
 The buildable source is on the default branch. The `v0.3.95` tag predates source publication and contains the release README. The original installer is the DMG attached to that release.
 
 ### Preview player: NextFramePlayerKit
 
-Native previews run on [NextFramePlayerKit](https://github.com/ixiehao/ClipGlance), pinned to the public `Kit-v0.2.2` revision in `Package.swift` and locked in `Package.resolved`. The first build resolves the package from GitHub; no separate checkout is needed.
+Native previews run on [NextFramePlayerKit](https://github.com/ixiehao/ClipGlance), pinned to the public native-only commit `7c4e52a5ce680edf7212adeb319c461e124d9bcc` in `Package.swift` and `Package.resolved`. This is the last shared Kit commit before the libmpv integration and includes the improved filmstrip sampling, layout, and pointer-position seeking. The first build resolves the package from GitHub; no separate checkout is needed. The host lock records this untagged native snapshot and the scheduled check validates the exact pinned revision. The published-tag update reminder resumes when the host adopts a tagged Kit release.
 
 ```sh
 swift package resolve
@@ -66,6 +66,7 @@ The `MediaPlayback` Swift target supplies wheel and trackpad input, timecode for
 | `VL_COMPATIBLE_SCRUB_TEST_VIDEO` | 24 fps WebM with distinct final frames |
 | `VL_RELIABILITY_FIXTURES` | Folder with `02-h264.mkv`, `03-vp9.webm`, `transport.mkv` and `audio-tail.webm` |
 | `VL_LONG_PREVIEW_FIXTURES` | Folder with `long-h264.mp4`, `long-h264.mkv` and `long-vp9.webm` |
+| `VL_FORMAT_MATRIX_FIXTURES` | Sixteen codec/container samples generated with `sh tools/create-format-fixtures.sh FIXTURES/sample.mp4 MATRIX_DIR` |
 
 The optional inference dependencies can be configured under **Models & Runtimes**. If validating the Python tests against that installed runtime, include its dependency directory alongside `Index` in `PYTHONPATH`. See [index and component documentation](../Index/README.md).
 

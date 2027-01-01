@@ -1,0 +1,22 @@
+"""Check the exact Kit revision used by the host and report its release channel."""
+import json
+import re
+from pathlib import Path
+
+root = Path(__file__).resolve().parent.parent
+lock = json.loads((root / 'NextFramePlayerKit.lock.json').read_text())
+resolved = json.loads((root / 'Package.resolved').read_text())
+manifest = (root / 'Package.swift').read_text()
+revision = re.search(r'let kitRevision = "([0-9a-f]{40})"', manifest)
+pins = [pin for pin in resolved['pins'] if pin['identity'] == 'nextframeplayer']
+if not revision or len(pins) != 1 or not revision.group(1) == lock['kitCommit'] == pins[0]['state']['revision']:
+    raise SystemExit('Kit lock, package manifest and resolved revision must match.')
+version = lock['kitVersion']
+if version == 'unversioned':
+    if 'kitTag' in lock:
+        raise SystemExit('An untagged native Kit snapshot must not declare a release tag.')
+    print('tagged=false')
+elif re.fullmatch(r'\d+\.\d+\.\d+', version) and lock.get('kitTag') == f'Kit-v{version}':
+    print('tagged=true')
+else:
+    raise SystemExit('Invalid Kit release identity.')

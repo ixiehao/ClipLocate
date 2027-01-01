@@ -7,7 +7,19 @@ permissions:
   contents: read
   issues: write
 jobs:
+  check-lock:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      tagged: ${{ steps.identity.outputs.tagged }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: identity
+        run: python3 tools/check-kit-lock.py >> "$GITHUB_OUTPUT"
   kit-update:
+    needs: check-lock
+    if: needs.check-lock.outputs.tagged == 'true'
     uses: ixiehao/NextFramePlayer/.github/workflows/check-host-kit.yml@main
     permissions:
       contents: read
