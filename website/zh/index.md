@@ -33,8 +33,9 @@
 ## 下载
 
 - [下载 Mac 版](https://github.com/ixiehao/ClipLocate/releases/latest)
-- Apple 芯片与 Intel · macOS 14 或更新版本
-- 在发布页选择对应处理器的 DMG，把应用拖入「应用程序」。应用采用 ad-hoc 签名，尚未通过 Apple 公证。
+- 0.4.4 版 · Apple 芯片与 Intel · macOS 14 或更新版本
+- [Apple 芯片 DMG](https://github.com/ixiehao/ClipLocate/releases/download/v0.4.4/ClipLocate-0.4.4-Mac-AppleSilicon.dmg) · [Intel DMG](https://github.com/ixiehao/ClipLocate/releases/download/v0.4.4/ClipLocate-0.4.4-Mac-Intel.dmg)
+- 选择对应处理器的 DMG，把应用拖入「应用程序」。应用已通过 Apple 公证（Developer ID 签名）。
 
 ## 相关应用
 

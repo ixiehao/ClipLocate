@@ -14,7 +14,7 @@ Pour repérer en un coup d’œil les moments forts d’un dossier, [ClipArray](
 
 ## Installation
 
-Sur la page de téléchargement, choisissez le DMG **Apple Silicon** ou **Intel** pour votre Mac. Les deux exigent macOS 14 ou une version ultérieure. Ouvrez le DMG et glissez ClipLocate dans Applications. Les sommes SHA-256 figurent sur la page de version. Les deux versions sont signées ad hoc et ne sont pas notariées par Apple.
+Sur la page de téléchargement, choisissez le DMG **Apple Silicon** ou **Intel** pour votre Mac. Les deux exigent macOS 14 ou une version ultérieure. Ouvrez le DMG et glissez ClipLocate dans Applications. Les sommes SHA-256 figurent sur la page de version. Les deux versions sont signées avec Developer ID et notariées par Apple.
 
 
 La bande de vignettes affiche toute la vidéo ou une fenêtre de 10 ou 30 secondes. Cliquez sur une vignette ou une étiquette pour accéder au moment choisi. Les vues normale et agrandie partagent la position.

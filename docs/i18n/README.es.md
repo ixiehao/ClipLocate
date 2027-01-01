@@ -14,7 +14,7 @@ Para ver de un vistazo los momentos destacados de toda una carpeta, [ClipArray](
 
 ## Instalación
 
-Elige el DMG para **Apple Silicon** o **Intel** en la página de la versión. Ambos requieren macOS 14 o posterior. Abre el DMG y arrastra ClipLocate a Aplicaciones. La página de la versión incluye las sumas SHA-256. La aplicación está firmada ad hoc y carece de notarización de Apple.
+Elige el DMG para **Apple Silicon** o **Intel** en la página de la versión. Ambos requieren macOS 14 o posterior. Abre el DMG y arrastra ClipLocate a Aplicaciones. La página de la versión incluye las sumas SHA-256. La aplicación está firmada con Developer ID y notarizada por Apple.
 
 
 La tira de fotogramas muestra el vídeo completo o intervalos de 10 o 30 segundos. Pulsa una miniatura o etiqueta para ir a ese momento. Las vistas normal y ampliada comparten la posición.
