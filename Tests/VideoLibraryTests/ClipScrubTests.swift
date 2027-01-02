@@ -1,7 +1,12 @@
 import AppKit
 import AVFoundation
 import Combine
+
+#if canImport(ClipGlanceKit)
+import ClipGlanceKit
+#else
 import NextFramePlayerKit
+#endif
 import XCTest
 @testable import VideoLibrary
 

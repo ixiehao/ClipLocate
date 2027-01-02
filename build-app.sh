@@ -3,7 +3,10 @@ set -eu
 cd "$(dirname "$0")"
 
 app_version=0.4.4
-if [ -n "${VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH:-}" ]; then
+kit_path="${VIDEOLOCATOR_CLIPGLANCE_PATH:-${VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH:-}}"
+kit_module=NextFramePlayerKit
+if [ -n "${VIDEOLOCATOR_CLIPGLANCE_PATH:-}" ]; then kit_module=ClipGlanceKit; fi
+if [ -n "$kit_path" ]; then
     if [ "${VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT:-}" != 1 ]; then
         printf '%s\n' 'Local Kit overrides require VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT=1 for a development build.' >&2
         exit 1
@@ -50,27 +53,24 @@ cp "$build/release/VisualWorker" "$app/Contents/MacOS/VisualWorker"
 cp Resources/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 cp LICENSE "$app/Contents/Resources/VideoLocator-LICENSE.txt"
 cp Vendor/MediaPlayback/LICENSE "$app/Contents/Resources/MediaPlayback-LICENSE.txt"
-kit_source="${VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH:-$build/checkouts/NextFramePlayer}"
-if [ ! -d "$kit_source" ] && [ -z "${VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH:-}" ]; then
+kit_source="${kit_path:-$build/checkouts/NextFramePlayer}"
+if [ ! -d "$kit_source" ] && [ -z "$kit_path" ]; then
     kit_source="$build/checkouts/nextframeplayer"
 fi
-kit_bundle="$build/release/NextFramePlayer_NextFramePlayerKit.bundle"
-kit_resources="$kit_bundle/Contents/Resources"
-if [ ! -d "$kit_resources" ]; then
-    kit_resources="$kit_bundle"
+[ "$(sh tools/check-kit-resources.sh --module "$kit_source")" = "$kit_module" ] || {
+    printf '%s\n' 'Selected Kit product does not match its source module.' >&2; exit 1;
+}
+if [ "$kit_module" = ClipGlanceKit ]; then
+    kit_bundle=ClipGlance_ClipGlanceKit.bundle
+    vendor_prefix=ClipGlance
+else
+    kit_bundle=NextFramePlayer_NextFramePlayerKit.bundle
+    vendor_prefix=NextFramePlayer
 fi
-for required in "$kit_resources/Tabler/LICENSE.txt" \
-    "$kit_resources/en.lproj/Localizable.strings" \
-    "$kit_resources/zh-Hans.lproj/Localizable.strings" \
-    "$kit_source/Vendor/MediaPlayback/LICENSE" "$kit_source/LICENSE"; do
-    if [ ! -f "$required" ]; then
-        printf 'NextFramePlayerKit resource or license is missing: %s\n' "$required" >&2
-        exit 1
-    fi
-done
-ditto "$kit_bundle" "$app/Contents/Resources/NextFramePlayer_NextFramePlayerKit.bundle"
-cp "$kit_source/LICENSE" "$app/Contents/Resources/NextFramePlayerKit-LICENSE.txt"
-cp "$kit_source/Vendor/MediaPlayback/LICENSE" "$app/Contents/Resources/NextFramePlayer-MediaPlayback-LICENSE.txt"
+ditto "$build/release/$kit_bundle" "$app/Contents/Resources/$kit_bundle"
+cp "$kit_source/LICENSE" "$app/Contents/Resources/$kit_module-LICENSE.txt"
+cp "$kit_source/Vendor/MediaPlayback/LICENSE" "$app/Contents/Resources/$vendor_prefix-MediaPlayback-LICENSE.txt"
+sh tools/check-kit-resources.sh "$kit_source" "$app/Contents/Resources"
 cp Index/video_index.py Index/index_storage.py Index/visual_catalog.py \
     Index/embedding_search.py Index/auto_tags.py Index/auto_tag_calibration.py Index/component_manager.py \
     Index/component_download.py Index/portable_index.py Index/action_catalog.py Index/manual_marks.py Index/library_marks.py \

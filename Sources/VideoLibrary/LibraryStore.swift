@@ -5,7 +5,12 @@ import Foundation
 import os
 import CoreMedia
 import MediaPlayback
+
+#if canImport(ClipGlanceKit)
+import ClipGlanceKit
+#else
 import NextFramePlayerKit
+#endif
 
 enum SearchMode: String, CaseIterable {
     case visual = "画面"

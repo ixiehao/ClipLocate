@@ -16,18 +16,18 @@ The build creates and ad-hoc signs `dist/ClipLocate.app`. Open that app to use t
 
 The buildable source is on the default branch. The `v0.3.95` tag predates source publication and contains the release README. The original installer is the DMG attached to that release.
 
-### Preview player: NextFramePlayerKit
+### Preview player: ClipGlanceKit
 
-Native previews run on [NextFramePlayerKit](https://github.com/ixiehao/ClipGlance), pinned to the public native-only commit `7c4e52a5ce680edf7212adeb319c461e124d9bcc` in `Package.swift` and `Package.resolved`. This is the last shared Kit commit before the libmpv integration and includes the improved filmstrip sampling, layout, and pointer-position seeking. The first build resolves the package from GitHub; no separate checkout is needed. The host lock records this untagged snapshot on the `native` update channel. The scheduled check validates the exact pinned revision and compares it with the approved native baseline. A tagged native release is only offered as an upgrade when it contains the pinned snapshot in its source history.
+The shared player has been renamed [ClipGlanceKit](https://github.com/ixiehao/ClipGlance). The default build still uses the historical `NextFramePlayerKit` module pinned to the public native-only commit `7c4e52a5ce680edf7212adeb319c461e124d9bcc` in `Package.swift` and `Package.resolved`. This is the last shared Kit commit before the libmpv integration and includes the improved filmstrip sampling, layout, and pointer-position seeking. The first build resolves the package from GitHub; no separate checkout is needed. `ClipGlanceKit.lock.json` records this untagged snapshot on the `native` update channel. Publish the central Kit updater with support for both lock filenames before publishing the host transition. The scheduled check validates the exact pinned revision and compares it with the approved native baseline. A tagged native release is only offered as an upgrade when it contains the pinned snapshot in its source history.
 
 ```sh
 swift package resolve
 sh build-app.sh
 ```
 
-Set `VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH` to an absolute Kit checkout only while changing the Kit itself; the dependency then resolves locally instead of from GitHub. To package that development build, also set `VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT=1`. The resulting app uses the version suffix `-dev`.
+Set `VIDEOLOCATOR_CLIPGLANCE_PATH` to an absolute checkout exporting the renamed `ClipGlanceKit` product while developing it, or use `VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH` for a historical checkout exporting `NextFramePlayerKit`. The new override takes precedence when both are set. The dependency then resolves locally instead of from GitHub. To package that development build, also set `VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT=1`. The resulting app uses the version suffix `-dev`.
 
-One Kit session is shared by the compact and expanded previews. The existing library, search, index verification, draft and mark submission still own their original data, and the timeline and marked thumbnails remain available. The 12/24/48 quick browse panel is hidden. The embedded filmstrip adds full/local time ranges, pointer-position seeking, hover previews and filtering of visible marks. A media file the session cannot open falls back to the original native and compatible-still paths. Marking checks the current source, confirmed transport and original database preconditions; no new database schema or bridge connection is needed. `build-app.sh` bundles the Kit resources plus the Kit and vendored MediaPlayback MIT licenses; the frozen Kit source supplies the MIT license.
+One Kit session is shared by the compact and expanded previews. The existing library, search, index verification, draft and mark submission still own their original data, and the timeline and marked thumbnails remain available. The 12/24/48 quick browse panel is hidden. The embedded filmstrip adds full/local time ranges, pointer-position seeking, hover previews and filtering of visible marks. A media file the session cannot open falls back to the original native and compatible-still paths. Marking checks the current source, confirmed transport and original database preconditions; no new database schema or bridge connection is needed. `build-app.sh` bundles the Kit resources and verifies the complete set of localized catalogs and all three MIT licenses against the resolved Kit source before signing. `sh tools/test-kit-resources.sh` exercises that packaging check independently, including missing catalogs and altered licenses.
 
 
 ## Package a DMG
@@ -57,7 +57,7 @@ python3 .github/scripts/check-website.py
 
 Use synthetic or licensed media for playback tests. FFmpeg and these environment variables enable media-dependent tests. See the [Swift tests](../Tests/VideoLibraryTests) for the fixture expectations.
 
-The `MediaPlayback` Swift target supplies wheel and trackpad input, timecode formatting, and native seeking. NextFramePlayerKit handles native preview seeking, while Video Locator handles compatible still-frame seeking. To check input routing, scroll over the video in both preview sizes, then scroll over the filmstrip and a marked thumbnail strip. Check that Option reduces the seek distance and that the marked thumbnails still scroll horizontally.
+The `MediaPlayback` Swift target supplies wheel and trackpad input, timecode formatting, and native seeking. The shared Kit handles native preview seeking, while Video Locator handles compatible still-frame seeking. To check input routing, scroll over the video in both preview sizes, then scroll over the filmstrip and a marked thumbnail strip. Check that Option reduces the seek distance and that the marked thumbnails still scroll horizontally.
 
 | Variable | Fixture |
 | --- | --- |

@@ -18,6 +18,7 @@ HELP
 }
 
 native() (
+    sh tools/test-kit-resources.sh
     fixtures=''
     if [ "${1:-}" = --fixtures ]; then
         if [ "$#" -lt 2 ] || [ -z "$2" ]; then
