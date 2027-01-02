@@ -18,7 +18,7 @@ The buildable source is on the default branch. The `v0.3.95` tag predates source
 
 ### Preview player: ClipGlanceKit
 
-The shared player has been renamed [ClipGlanceKit](https://github.com/ixiehao/ClipGlance). The default build still uses the historical `NextFramePlayerKit` module pinned to the public native-only commit `7c4e52a5ce680edf7212adeb319c461e124d9bcc` in `Package.swift` and `Package.resolved`. This is the last shared Kit commit before the libmpv integration and includes the improved filmstrip sampling, layout, and pointer-position seeking. The first build resolves the package from GitHub; no separate checkout is needed. `ClipGlanceKit.lock.json` records this untagged snapshot on the `native` update channel. Publish the central Kit updater with support for both lock filenames before publishing the host transition. The scheduled check validates the exact pinned revision and compares it with the approved native baseline. A tagged native release is only offered as an upgrade when it contains the pinned snapshot in its source history.
+The default source build uses [Native ClipGlanceKit 1.0.0](https://github.com/ixiehao/ClipGlance/tree/Kit-v1.0.0), exposing the `ClipGlanceKit` module at commit `92baea2e2f44f698a836cbd85bd1483eeab93bb3` in `Package.swift` and `Package.resolved`. The first build resolves the package from GitHub; no separate checkout is needed. `ClipGlanceKit.lock.json` records the tagged source on the `native` update channel. The scheduled check validates the exact pinned revision and compares it with the approved native baseline. The published ClipLocate 0.4.4 build continues to contain the earlier native-only `NextFramePlayerKit` snapshot `7c4e52a5ce680edf7212adeb319c461e124d9bcc`.
 
 ```sh
 swift package resolve

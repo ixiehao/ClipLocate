@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### English
+
+- Pin the shared native preview player to ClipGlanceKit 1.0.0. Existing FFmpeg still-frame fallback and saved library marks are retained.
+
+### 简体中文
+
+- 将共享原生预览播放器升级至 ClipGlanceKit 1.0.0，保留原有 FFmpeg 静帧回退和素材库标记。
+
 ## 0.4.4 — 2027-01-01
 
 ### English

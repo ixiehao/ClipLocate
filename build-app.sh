@@ -4,8 +4,10 @@ cd "$(dirname "$0")"
 
 app_version=0.4.4
 kit_path="${VIDEOLOCATOR_CLIPGLANCE_PATH:-${VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH:-}}"
-kit_module=NextFramePlayerKit
-if [ -n "${VIDEOLOCATOR_CLIPGLANCE_PATH:-}" ]; then kit_module=ClipGlanceKit; fi
+kit_module=ClipGlanceKit
+if [ -z "${VIDEOLOCATOR_CLIPGLANCE_PATH:-}" ] && [ -n "${VIDEOLOCATOR_NEXTFRAMEPLAYER_PATH:-}" ]; then
+    kit_module=NextFramePlayerKit
+fi
 if [ -n "$kit_path" ]; then
     if [ "${VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT:-}" != 1 ]; then
         printf '%s\n' 'Local Kit overrides require VIDEOLOCATOR_ALLOW_DEVELOPMENT_KIT=1 for a development build.' >&2
@@ -53,9 +55,9 @@ cp "$build/release/VisualWorker" "$app/Contents/MacOS/VisualWorker"
 cp Resources/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 cp LICENSE "$app/Contents/Resources/VideoLocator-LICENSE.txt"
 cp Vendor/MediaPlayback/LICENSE "$app/Contents/Resources/MediaPlayback-LICENSE.txt"
-kit_source="${kit_path:-$build/checkouts/NextFramePlayer}"
+kit_source="${kit_path:-$build/checkouts/ClipGlance}"
 if [ ! -d "$kit_source" ] && [ -z "$kit_path" ]; then
-    kit_source="$build/checkouts/nextframeplayer"
+    kit_source="$build/checkouts/clipglance"
 fi
 [ "$(sh tools/check-kit-resources.sh --module "$kit_source")" = "$kit_module" ] || {
     printf '%s\n' 'Selected Kit product does not match its source module.' >&2; exit 1;
