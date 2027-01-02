@@ -1,6 +1,11 @@
 import AVKit
 import MediaPlayback
+
+#if canImport(ClipGlanceKit)
+import ClipGlanceKit
+#else
 import NextFramePlayerKit
+#endif
 import SwiftUI
 
 struct FavoriteMenuButton: View {

@@ -4,11 +4,14 @@ import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-lock = json.loads((root / 'NextFramePlayerKit.lock.json').read_text())
+locks = [root / name for name in ('ClipGlanceKit.lock.json', 'NextFramePlayerKit.lock.json') if (root / name).is_file()]
+if len(locks) != 1:
+    raise SystemExit('Expected exactly one canonical or historical Kit lock.')
+lock = json.loads(locks[0].read_text())
 resolved = json.loads((root / 'Package.resolved').read_text())
 manifest = (root / 'Package.swift').read_text()
 revision = re.search(r'let kitRevision = "([0-9a-f]{40})"', manifest)
-pins = [pin for pin in resolved['pins'] if pin['identity'] == 'nextframeplayer']
+pins = [pin for pin in resolved['pins'] if pin['identity'] in {'clipglance', 'nextframeplayer'}]
 if not revision or len(pins) != 1 or not revision.group(1) == lock['kitCommit'] == pins[0]['state']['revision']:
     raise SystemExit('Kit lock, package manifest and resolved revision must match.')
 version = lock['kitVersion']
